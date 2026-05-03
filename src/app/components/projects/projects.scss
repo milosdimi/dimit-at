@@ -1,0 +1,202 @@
+// Projects Section
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+
+  @media (max-width: 900px)  { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 580px)  { grid-template-columns: 1fr; }
+}
+
+// ── Card ──────────────────────────────────────────────────────
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  transition:
+    transform    var(--t-normal) var(--ease-spring),
+    box-shadow   var(--t-normal) var(--ease),
+    border-color var(--t-normal) var(--ease);
+
+  &:hover {
+    transform: translateY(-10px);
+    border-color: transparent;
+    box-shadow: 0 32px 64px rgba(0, 0, 0, 0.5);
+
+    .card-glow-border { opacity: 1; }
+
+    // Screenshot auf hover aufhellen
+    .preview-overlay { opacity: 0.35; }
+    .preview-img     { transform: scale(1.04); }
+    .preview-link    { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+}
+
+.card-glow-border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid var(--c, var(--accent));
+  opacity: 0;
+  transition: opacity var(--t-normal) var(--ease);
+  pointer-events: none;
+}
+
+// ── Screenshot Preview ────────────────────────────────────────
+.card-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+.preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  transition: transform 0.5s var(--ease);
+}
+
+// Dunkles Gradient-Overlay (wird auf hover heller → .project-card:hover .preview-overlay)
+.preview-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.25) 50%,
+    rgba(0, 0, 0, 0.7)  100%
+  );
+  transition: opacity 0.4s var(--ease);
+}
+
+// Projekt-Nummer oben links
+.preview-number {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.45);
+  z-index: 1;
+}
+
+// "Live öffnen"-Button im Preview, erscheint auf Hover
+.preview-link {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; height: 44px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  color: #fff;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.7);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease-spring);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+}
+
+// ── Card Content ──────────────────────────────────────────────
+.card-body {
+  flex: 1;
+  padding: 24px 22px 16px;
+}
+
+.project-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+
+.project-desc {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.tag-chip {
+  padding: 3px 10px;
+  background: rgba(120, 215, 195, 0.07);
+  border: 1px solid rgba(120, 215, 195, 0.15);
+  border-radius: var(--r-full);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+// ── Footer ────────────────────────────────────────────────────
+.card-footer {
+  display: flex;
+  gap: 10px;
+  padding: 14px 22px 22px;
+}
+
+%card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--r-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all var(--t-fast) var(--ease);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-live {
+  @extend %card-btn;
+  background: rgba(120, 215, 195, 0.1);
+  color: var(--accent);
+  border: 1px solid rgba(120, 215, 195, 0.22);
+
+  &:hover {
+    background: var(--accent);
+    color: #0b2e28;
+    box-shadow: var(--glow-sm);
+    transform: translateY(-2px);
+  }
+}
+
+.btn-github {
+  @extend %card-btn;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  border: 1px solid var(--glass-border);
+
+  &:hover {
+    color: var(--text);
+    border-color: var(--border);
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+  }
+}

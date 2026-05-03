@@ -1,0 +1,49 @@
+<header class="navbar" [class.scrolled]="scrolled()" [class.menu-open]="menuOpen()">
+  <div class="nb-container">
+
+    <!-- Logo  |  Tausche src zum Testen: logo_mint.png / logo_grau.png / dimitlogo_transparent.png -->
+    <button class="logo" (click)="scrollTo('hero')" aria-label="Dimit – Home">
+      <!--<img src="assets/logo/logo_mint.png"   alt="Dimit" height="38"> -->
+      <img src="assets/logo/logo_grau.png" alt="Dimit" height="38">
+    </button>
+
+    <!-- Desktop navigation -->
+    <nav class="nav-links" aria-label="Main navigation">
+      <button class="nav-link" (click)="scrollTo('about')">{{ lang.t()['nav.about'] }}</button>
+      <button class="nav-link" (click)="scrollTo('services')">{{ lang.t()['nav.services'] }}</button>
+      <button class="nav-link" (click)="scrollTo('projects')">{{ lang.t()['nav.projects'] }}</button>
+      <button class="nav-link" (click)="scrollTo('contact')">{{ lang.t()['nav.contact'] }}</button>
+    </nav>
+
+    <!-- Actions row -->
+    <div class="nav-actions">
+      <button class="lang-btn" (click)="lang.toggle()" aria-label="Toggle language">
+        <span [class.active]="lang.lang() === 'de'">DE</span>
+        <span class="sep">/</span>
+        <span [class.active]="lang.lang() === 'en'">EN</span>
+      </button>
+
+      <button class="burger" [class.open]="menuOpen()" (click)="toggleMenu()" aria-label="Toggle menu"
+        aria-expanded="menuOpen()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu overlay -->
+  <div class="mobile-nav" [class.open]="menuOpen()" aria-hidden="!menuOpen()">
+    <nav>
+      <button class="mobile-link" (click)="scrollTo('about')"> {{ lang.t()['nav.about'] }}</button>
+      <button class="mobile-link" (click)="scrollTo('services')">{{ lang.t()['nav.services'] }}</button>
+      <button class="mobile-link" (click)="scrollTo('projects')">{{ lang.t()['nav.projects'] }}</button>
+      <button class="mobile-link" (click)="scrollTo('contact')"> {{ lang.t()['nav.contact'] }}</button>
+    </nav>
+    <button class="lang-btn large" (click)="lang.toggle()">
+      <span [class.active]="lang.lang() === 'de'">DE</span>
+      <span class="sep">/</span>
+      <span [class.active]="lang.lang() === 'en'">EN</span>
+    </button>
+  </div>
+</header>

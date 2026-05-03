@@ -1,0 +1,268 @@
+// ================================================================
+// HERO – Full-viewport opening section
+// ================================================================
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--bg-0);
+}
+
+// ── Background ────────────────────────────────────────────────
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  animation: floatSlow 14s ease-in-out infinite;
+
+  &-1 {
+    width: 680px; height: 680px;
+    background: radial-gradient(circle, rgba(8, 70, 59, 0.75) 0%, transparent 70%);
+    top: -15%; right: -8%;
+    animation-delay: -3s; animation-duration: 16s;
+  }
+
+  &-2 {
+    width: 520px; height: 520px;
+    background: radial-gradient(circle, rgba(120, 215, 195, 0.13) 0%, transparent 70%);
+    bottom: -12%; left: -10%;
+    animation-delay: -8s; animation-duration: 20s;
+  }
+
+  &-3 {
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(8, 70, 59, 0.55) 0%, transparent 70%);
+    top: 35%; left: 38%;
+    animation-delay: -1s; animation-duration: 12s;
+  }
+}
+
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: gridFade 8s ease-in-out infinite;
+}
+
+// ── Body ──────────────────────────────────────────────────────
+.hero-body {
+  position: relative;
+  width: 100%;
+  z-index: 1;
+  padding-top: var(--nav-height);
+
+  // Elements are invisible until .ready is applied
+  .location-badge,
+  .hero-sub,
+  .hero-tagline,
+  .hero-ctas {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+  }
+
+  .scroll-indicator {
+    opacity: 0;
+    transition: opacity 0.6s var(--ease-out) 1.6s;
+  }
+
+  &.ready {
+    .location-badge  { opacity: 1; transform: translateY(0); transition-delay: 0.35s; }
+    .hero-sub        { opacity: 1; transform: translateY(0); transition-delay: 0.75s; }
+    .hero-tagline    { opacity: 1; transform: translateY(0); transition-delay: 0.95s; }
+    .hero-ctas       { opacity: 1; transform: translateY(0); transition-delay: 1.15s; }
+    .scroll-indicator{ opacity: 1; }
+  }
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 90px;
+  padding-bottom: 130px;
+
+  @media (max-width: 768px) {
+    padding-top: 60px;
+    padding-bottom: 100px;
+  }
+}
+
+// ── Location badge ────────────────────────────────────────────
+.location-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  background: var(--accent-15);
+  border: 1px solid rgba(120, 215, 195, 0.22);
+  border-radius: var(--r-full);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 28px;
+
+  .dot {
+    width: 7px; height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulseGlow 2.4s ease-in-out infinite;
+    box-shadow: 0 0 8px var(--accent);
+  }
+}
+
+// ── DIMIT letters ─────────────────────────────────────────────
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(5.5rem, 16vw, 13rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 20px;
+  display: flex;
+  perspective: 700px;
+  user-select: none;
+}
+
+.letter {
+  display: inline-block;
+  background: linear-gradient(140deg, #ffffff 0%, var(--accent) 45%, #d0f5ed 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation:
+    letterDrop 0.75s var(--ease-spring) both,
+    textShimmer 5s linear 1.4s infinite;
+  will-change: transform, opacity;
+}
+
+// ── Subtitle & tagline ────────────────────────────────────────
+.hero-sub {
+  font-size: clamp(0.95rem, 2.2vw, 1.25rem);
+  font-weight: 400;
+  color: var(--muted);
+  margin-bottom: 14px;
+  letter-spacing: 0.02em;
+}
+
+.hero-tagline {
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 2.8vw, 1.9rem);
+  font-weight: 600;
+  color: var(--text);
+  max-width: 680px;
+  line-height: 1.35;
+  margin-bottom: 52px;
+}
+
+// ── CTAs ──────────────────────────────────────────────────────
+.hero-ctas {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+%btn-base {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 30px;
+  border-radius: var(--r-full);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all var(--t-normal) var(--ease);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+    pointer-events: none;
+  }
+
+  &:hover::before { animation: shineSweep 0.55s var(--ease) forwards; }
+}
+
+.btn-primary {
+  @extend %btn-base;
+  background: var(--accent);
+  color: #0b2e28;
+
+  svg { transition: transform var(--t-fast) var(--ease-spring); }
+
+  &:hover {
+    background: #8de8d4;
+    box-shadow: var(--glow-md);
+    transform: translateY(-3px);
+    svg { transform: translateX(5px); }
+  }
+  &:active { transform: translateY(0); }
+}
+
+.btn-ghost {
+  @extend %btn-base;
+  background: transparent;
+  color: var(--text);
+  border: 1.5px solid var(--border);
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-10);
+    box-shadow: var(--glow-sm);
+    transform: translateY(-3px);
+  }
+  &:active { transform: translateY(0); }
+}
+
+// ── Scroll indicator ──────────────────────────────────────────
+.scroll-indicator {
+  position: absolute;
+  bottom: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  @media (max-width: 768px) { bottom: 28px; }
+}
+
+.si-line {
+  width: 1.5px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  animation: scrollLine 2.2s ease-in-out infinite;
+}
+
+.si-dot {
+  width: 7px; height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent);
+  animation: scrollBounce 2.2s ease-in-out infinite;
+}

@@ -1,1 +1,8 @@
-/* You can add global styles to this file, and also import other style files */
+// ===================================================
+// DIMIT – Global Entry Point
+// Using @use (Dart Sass 2.x compatible)
+// ===================================================
+
+@use 'styles/variables';
+@use 'styles/animations';
+@use 'styles/base';

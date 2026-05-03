@@ -1,0 +1,65 @@
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- ── Profil-Bild ─────────────────────────── -->
+      <div class="profile-col" scrollAnimate="left">
+        <div class="profile-frame">
+          <div class="profile-glow" aria-hidden="true"></div>
+
+          <!--
+            Tausche src zum Testen:
+              profil1.png            → klares Foto
+              profilbildschaten.png  → Foto mit Schatten-Effekt
+          -->
+          <img
+            class="profile-img"
+            src="assets/img/profil1.png"
+            alt="Milos Dimitrijević – Fullstack Developer"
+          >
+          <!-- <img class="profile-img" src="assets/img/profilbildschaten.png" alt="Milos Dimitrijević"> -->
+
+          <div class="profile-badge">
+            <span class="badge-dot"></span>
+            Available for projects
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Text-Spalte ────────────────────────────────────── -->
+      <div class="text-col">
+
+        <div class="section-header left-align" scrollAnimate="up">
+          <span class="tag">{{ lang.t()['about.tag'] }}</span>
+          <h2>{{ lang.t()['about.title'] }}</h2>
+          <p>{{ lang.t()['about.text'] }}</p>
+        </div>
+
+        <!-- Tech Stack ──────────────────────────────────────── -->
+        <div class="tech-section" scrollAnimate="up" [saDelay]="150">
+          <p class="tech-label">{{ lang.t()['about.stack'] }}</p>
+
+          <div class="tech-grid">
+            @for (t of tech; track t.name; let i = $index) {
+
+              @if (t.icon) {
+                <!-- Icon-Kachel -->
+                <div class="tech-tile" [style.animation-delay]="(i * 40) + 'ms'">
+                  <div class="tile-icon">
+                    <img [src]="t.icon" [alt]="t.name" width="32" height="32">
+                  </div>
+                  <span class="tile-label">{{ t.name }}</span>
+                </div>
+              } @else {
+                <!-- Fallback Text-Chip -->
+                <span class="tech-chip" [style.animation-delay]="(i * 40) + 'ms'">{{ t.name }}</span>
+              }
+
+            }
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>

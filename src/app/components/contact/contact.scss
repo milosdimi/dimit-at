@@ -1,0 +1,211 @@
+// Contact Section
+.contact-section {
+  background: linear-gradient(180deg, var(--bg-0) 0%, rgba(8, 70, 59, 0.06) 100%);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+
+  @media (max-width: 860px) { grid-template-columns: 1fr; gap: 48px; }
+}
+
+// ── Info cards ────────────────────────────────────────────────
+.info-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 22px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-md);
+  transition: border-color var(--t-fast), background var(--t-fast);
+
+  &:hover {
+    border-color: rgba(120, 215, 195, 0.25);
+    background: var(--glass-bg-hover);
+  }
+}
+
+.info-icon {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.info-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+
+.info-value {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.55;
+
+  &.link {
+    color: var(--text);
+    transition: color var(--t-fast);
+    &:hover { color: var(--accent); }
+  }
+}
+
+// Social buttons
+.social-row {
+  display: flex;
+  gap: 12px;
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; height: 44px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-md);
+  color: var(--muted);
+  transition: all var(--t-fast) var(--ease);
+
+  &:hover {
+    color: var(--accent);
+    border-color: rgba(120, 215, 195, 0.35);
+    background: var(--accent-10);
+    box-shadow: var(--glow-sm);
+    transform: translateY(-3px);
+  }
+}
+
+// ── Form ──────────────────────────────────────────────────────
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 13px 16px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--r-md);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    resize: none;
+    transition: border-color var(--t-fast), box-shadow var(--t-fast), background var(--t-fast);
+    outline: none;
+
+    &::placeholder { color: rgba(255, 255, 255, 0.25); }
+
+    &:focus {
+      border-color: var(--accent);
+      background: rgba(120, 215, 195, 0.04);
+      box-shadow: 0 0 0 3px rgba(120, 215, 195, 0.1);
+    }
+
+    &.error { border-color: #f87171; }
+  }
+}
+
+.err-msg {
+  font-size: 0.78rem;
+  color: #f87171;
+  margin-top: -2px;
+}
+
+// Success message
+.success-msg {
+  padding: 16px 20px;
+  background: rgba(120, 215, 195, 0.12);
+  border: 1px solid rgba(120, 215, 195, 0.3);
+  border-radius: var(--r-md);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+// Submit button
+.submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 32px;
+  background: var(--accent);
+  color: #0b2e28;
+  border-radius: var(--r-full);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all var(--t-normal) var(--ease);
+  position: relative;
+  overflow: hidden;
+  align-self: flex-start;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    pointer-events: none;
+  }
+
+  &:not(:disabled):hover {
+    background: #8de8d4;
+    box-shadow: var(--glow-md);
+    transform: translateY(-3px);
+
+    &::before { animation: shineSweep 0.5s var(--ease) forwards; }
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// Spinner inside button
+.spinner {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 2px solid rgba(11, 46, 40, 0.3);
+  border-top-color: #0b2e28;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

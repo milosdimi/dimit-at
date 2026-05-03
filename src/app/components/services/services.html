@@ -1,0 +1,26 @@
+<section class="section services-section" id="services">
+  <div class="container">
+
+    <header class="section-header" scrollAnimate="up">
+      <span class="tag">{{ lang.t()['services.tag'] }}</span>
+      <h2>{{ lang.t()['services.title'] }}</h2>
+      <p>{{ lang.t()['services.subtitle'] }}</p>
+    </header>
+
+    <div class="services-grid">
+      @for (card of cards; track card.id; let i = $index) {
+        <article
+          class="service-card"
+          scrollAnimate="scale"
+          [saDelay]="(i % 4) * 80"
+        >
+          <div class="card-icon" [innerHTML]="card.safeIcon"></div>
+          <h3 class="card-title">{{ lang.t()[card.titleKey] }}</h3>
+          <p class="card-desc">{{ lang.t()[card.descKey] }}</p>
+          <div class="card-glow" aria-hidden="true"></div>
+        </article>
+      }
+    </div>
+
+  </div>
+</section>

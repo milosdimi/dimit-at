@@ -1,0 +1,134 @@
+// Footer
+.footer {
+  background: rgba(8, 8, 8, 0.98);
+  border-top: 1px solid var(--border);
+}
+
+.footer-top { padding: 72px 0 56px; }
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.4fr 1fr;
+  gap: 48px;
+
+  @media (max-width: 960px)  { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 560px)  { grid-template-columns: 1fr; gap: 36px; }
+}
+
+// ── Brand ─────────────────────────────────────────────────────
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer-logo {
+  display: inline-block;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity var(--t-fast);
+  &:hover { opacity: 0.75; }
+  img { height: 30px; width: auto; }
+}
+
+.footer-tagline {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.footer-social {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.s-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px; height: 38px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-sm);
+  color: var(--muted);
+  transition: all var(--t-fast) var(--ease);
+
+  &:hover {
+    color: var(--accent);
+    border-color: rgba(120, 215, 195, 0.3);
+    background: var(--accent-10);
+    transform: translateY(-2px);
+  }
+}
+
+// ── Columns ───────────────────────────────────────────────────
+.footer-col {
+  h4 {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  button {
+    color: var(--muted);
+    font-size: 0.88rem;
+    transition: color var(--t-fast);
+    &:hover { color: var(--accent); }
+  }
+
+  a {
+    color: var(--muted);
+    font-size: 0.88rem;
+    transition: color var(--t-fast);
+    &:hover { color: var(--accent); }
+  }
+}
+
+.legal-list li {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.4);
+  line-height: 1.6;
+}
+
+// ── Bottom bar ────────────────────────────────────────────────
+.footer-bottom {
+  padding: 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  p {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.35);
+  }
+}
+
+.footer-credit {
+  .heart { color: var(--accent); animation: float 3s ease-in-out infinite; display: inline-block; }
+}

@@ -1,0 +1,100 @@
+<section class="section" id="projects">
+  <div class="container">
+
+    <header class="section-header" scrollAnimate="up">
+      <span class="tag">{{ lang.t()['projects.tag'] }}</span>
+      <h2>{{ lang.t()['projects.title'] }}</h2>
+      <p>{{ lang.t()['projects.subtitle'] }}</p>
+    </header>
+
+    <div class="projects-grid">
+      @for (p of projects; track p.id; let i = $index) {
+        <article class="project-card" scrollAnimate="up" [saDelay]="i * 120">
+
+          <!-- ── Screenshot Preview ────────────────────────── -->
+          <div class="card-preview">
+            <img
+              class="preview-img"
+              [src]="p.screenshot"
+              [alt]="lang.t()[p.nameKey]"
+              loading="lazy"
+            >
+            <!-- Gradient overlay, wird auf hover transparenter -->
+            <div class="preview-overlay" [style.--c]="p.color"></div>
+            <!-- Nummer-Badge oben rechts -->
+            <span class="preview-number">0{{ i + 1 }}</span>
+            <!-- Live-Link direkt im Preview klickbar -->
+            <a
+              class="preview-link"
+              [href]="p.liveUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Live Demo öffnen"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- ── Card Content ──────────────────────────────── -->
+          <div class="card-body">
+            <h3 class="project-name">{{ lang.t()[p.nameKey] }}</h3>
+            <p class="project-desc">{{ lang.t()[p.descKey] }}</p>
+
+            <div class="tech-tags">
+              @for (tech of p.tech; track tech) {
+                <span class="tag-chip" [style.--c]="p.color">{{ tech }}</span>
+              }
+            </div>
+          </div>
+
+          <!-- ── Actions ───────────────────────────────────── -->
+          <div class="card-footer">
+            <a
+              class="btn-live"
+              [href]="p.liveUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              [style.--c]="p.color"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+              {{ lang.t()['projects.live'] }}
+            </a>
+            <a
+              class="btn-github"
+              [href]="p.githubUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385
+                  .6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41
+                  -.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23
+                  1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925
+                  0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23
+                  .96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23
+                  .66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925
+                  .435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57
+                  A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              {{ lang.t()['projects.github'] }}
+            </a>
+          </div>
+
+          <!-- Neon-Border auf Hover -->
+          <div class="card-glow-border" [style.--c]="p.color" aria-hidden="true"></div>
+        </article>
+      }
+    </div>
+
+  </div>
+</section>

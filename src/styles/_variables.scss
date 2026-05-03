@@ -1,0 +1,55 @@
+// ===================================================
+// DIMIT – Design Tokens & CSS Custom Properties
+// ===================================================
+
+:root {
+  // Core palette
+  --bg-0: #1c1c1c;
+  --bg-1: #08463b;
+  --text: rgba(255, 255, 255, 0.9);
+  --muted: rgba(255, 255, 255, 0.7);
+  --accent: #78d7c3;
+  --border: rgba(255, 255, 255, 0.22);
+
+  // Accent helpers
+  --accent-5:  rgba(120, 215, 195, 0.05);
+  --accent-10: rgba(120, 215, 195, 0.1);
+  --accent-15: rgba(120, 215, 195, 0.15);
+  --accent-20: rgba(120, 215, 195, 0.2);
+
+  // Glow presets
+  --glow-sm:  0 0 12px rgba(120, 215, 195, 0.3);
+  --glow-md:  0 0 24px rgba(120, 215, 195, 0.4), 0 0 48px rgba(120, 215, 195, 0.15);
+  --glow-lg:  0 0 40px rgba(120, 215, 195, 0.5), 0 0 80px rgba(120, 215, 195, 0.2), 0 0 120px rgba(120, 215, 195, 0.08);
+
+  // Glass / card surfaces
+  --glass-bg:        rgba(255, 255, 255, 0.03);
+  --glass-bg-hover:  rgba(255, 255, 255, 0.06);
+  --glass-border:    rgba(255, 255, 255, 0.07);
+  --glass-border-hover: rgba(120, 215, 195, 0.35);
+
+  // Transitions
+  --t-fast:   0.12s;
+  --t-normal: 0.25s;
+  --t-slow:   0.45s;
+  --ease:        cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out:    cubic-bezier(0, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  // Layout
+  --container:      1440px;
+  --gutter-desktop: 48px;
+  --gutter-mobile:  24px;
+  --nav-height:     72px;
+
+  // Radius scale
+  --r-sm:  8px;
+  --r-md:  12px;
+  --r-lg:  20px;
+  --r-xl:  32px;
+  --r-full: 9999px;
+
+  // Typography
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body:    'Inter', sans-serif;
+}
