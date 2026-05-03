@@ -28,15 +28,44 @@
     box-shadow    var(--t-normal) var(--ease);
   cursor: default;
 
+  // Accent line reveal at top on hover
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), rgba(120, 215, 195, 0.4));
+    border-radius: 0 0 2px 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--t-normal) var(--ease);
+  }
+
   &:hover {
-    border-color: rgba(120, 215, 195, 0.4);
+    border-color: rgba(120, 215, 195, 0.3);
     background: var(--glass-bg-hover);
     transform: translateY(-6px) scale(1.01);
     box-shadow: var(--glow-sm), 0 24px 48px rgba(0, 0, 0, 0.35);
 
+    &::before { transform: scaleX(1); }
     .card-glow { opacity: 1; }
     .card-icon svg { stroke: var(--accent); }
+    .card-num { color: var(--accent); }
   }
+}
+
+// Card number (top-right corner)
+.card-num {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.12);
+  transition: color var(--t-normal) var(--ease);
+  user-select: none;
 }
 
 // Ambient glow behind card

@@ -15,34 +15,56 @@
         <div class="info-cards">
 
           <div class="info-card">
-            <span class="info-icon">📍</span>
+            <span class="info-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </span>
             <div>
-              <div class="info-label">Adresse</div>
+              <div class="info-label">{{ lang.t()['contact.info.location'] }}</div>
               <div class="info-value">Feldgasse 70, 6330 Kufstein, Österreich</div>
             </div>
           </div>
 
           <div class="info-card">
-            <span class="info-icon">📧</span>
+            <span class="info-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </span>
             <div>
-              <div class="info-label">E-Mail</div>
+              <div class="info-label">{{ lang.t()['contact.info.email'] }}</div>
               <a class="info-value link" href="mailto:dm@dimit.at">dm&#64;dimit.at</a>
               <a class="info-value link" href="mailto:dm@dimit.cc">dm&#64;dimit.cc</a>
             </div>
           </div>
 
           <div class="info-card">
-            <span class="info-icon">📞</span>
+            <span class="info-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.43 13.74a19.79 19.79 0 01-3.07-8.67A2 2 0 012.18 3h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 10.09a16 16 0 006 6l1.46-1.46a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+              </svg>
+            </span>
             <div>
-              <div class="info-label">Telefon</div>
+              <div class="info-label">{{ lang.t()['contact.info.phone'] }}</div>
               <a class="info-value link" href="tel:+436642178313">+43 664 2178313</a>
             </div>
           </div>
 
           <div class="info-card">
-            <span class="info-icon">💬</span>
+            <span class="info-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+              </svg>
+            </span>
             <div>
-              <div class="info-label">WhatsApp / Telegram</div>
+              <div class="info-label">{{ lang.t()['contact.info.chat'] }}</div>
               <a class="info-value link" href="https://wa.me/436642178313" target="_blank" rel="noopener">+43 664 2178313</a>
               <a class="info-value link" href="https://t.me/milosdimit" target="_blank" rel="noopener">&#64;milosdimit</a>
             </div>

@@ -18,10 +18,17 @@ const T: Record<Lang, Translations> = {
     'hero.cta.secondary':'Kontakt',
 
     // About
-    'about.tag':   'Wer ich bin',
-    'about.title': 'Über mich',
-    'about.text':  'Ich bin Milos, Fullstack Developer aus Kufstein, Österreich. Ich entwickle moderne Webseiten, Web-Apps und Android-Apps – von der Domain bis zum Deployment. Alles aus einer Hand.',
-    'about.stack': 'Tech Stack',
+    'about.tag':       'Wer ich bin',
+    'about.title':     'Über mich',
+    'about.text':      'Ich bin Milos, Fullstack Developer aus Kufstein, Österreich. Ich entwickle moderne Webseiten, Web-Apps und Android-Apps – von der Domain bis zum Deployment. Alles aus einer Hand.',
+    'about.available': 'Verfügbar für Projekte',
+    'about.stack':     'Tech Stack',
+    'about.stat.exp':        '5+',
+    'about.stat.exp.label':  'Jahre Erfahrung',
+    'about.stat.proj':       '20+',
+    'about.stat.proj.label': 'Projekte',
+    'about.stat.tech':       '15+',
+    'about.stat.tech.label': 'Technologien',
 
     // Services
     'services.tag':      'Was ich tue',
@@ -58,6 +65,10 @@ const T: Record<Lang, Translations> = {
     'p3.desc': 'Angular-basierte Echtzeit-Umfrage-Applikation.',
 
     // Contact
+    'contact.info.location': 'Adresse',
+    'contact.info.email':    'E-Mail',
+    'contact.info.phone':    'Telefon',
+    'contact.info.chat':     'WhatsApp / Telegram',
     'contact.tag':          'Lass uns reden',
     'contact.title':        'Kontakt',
     'contact.subtitle':     'Hast du ein Projekt im Kopf? Schreib mir – ich antworte schnell.',
@@ -94,10 +105,17 @@ const T: Record<Lang, Translations> = {
     'hero.cta.primary':   'View Projects',
     'hero.cta.secondary': 'Contact',
 
-    'about.tag':   'Who I am',
-    'about.title': 'About Me',
-    'about.text':  "I'm Milos, a Fullstack Developer based in Kufstein, Austria. I build modern websites, web apps and Android apps – from domain to deployment. Everything from one hand.",
-    'about.stack': 'Tech Stack',
+    'about.tag':       'Who I am',
+    'about.title':     'About Me',
+    'about.text':      "I'm Milos, a Fullstack Developer based in Kufstein, Austria. I build modern websites, web apps and Android apps – from domain to deployment. Everything from one hand.",
+    'about.available': 'Available for projects',
+    'about.stack':     'Tech Stack',
+    'about.stat.exp':        '5+',
+    'about.stat.exp.label':  'Years Experience',
+    'about.stat.proj':       '20+',
+    'about.stat.proj.label': 'Projects',
+    'about.stat.tech':       '15+',
+    'about.stat.tech.label': 'Technologies',
 
     'services.tag':      'What I do',
     'services.title':    'Services',
@@ -131,6 +149,10 @@ const T: Record<Lang, Translations> = {
     'p3.name': 'PollApp',
     'p3.desc': 'Angular-based real-time polling application.',
 
+    'contact.info.location': 'Address',
+    'contact.info.email':    'Email',
+    'contact.info.phone':    'Phone',
+    'contact.info.chat':     'WhatsApp / Telegram',
     'contact.tag':          "Let's talk",
     'contact.title':        'Contact',
     'contact.subtitle':     'Got a project in mind? Write me – I reply fast.',

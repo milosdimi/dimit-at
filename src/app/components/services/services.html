@@ -14,6 +14,7 @@
           scrollAnimate="scale"
           [saDelay]="(i % 4) * 80"
         >
+          <span class="card-num" aria-hidden="true">0{{ i + 1 }}</span>
           <div class="card-icon" [innerHTML]="card.safeIcon"></div>
           <h3 class="card-title">{{ lang.t()[card.titleKey] }}</h3>
           <p class="card-desc">{{ lang.t()[card.descKey] }}</p>

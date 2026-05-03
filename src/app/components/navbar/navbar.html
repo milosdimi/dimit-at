@@ -1,49 +1,76 @@
 <header class="navbar" [class.scrolled]="scrolled()" [class.menu-open]="menuOpen()">
   <div class="nb-container">
 
-    <!-- Logo  |  Tausche src zum Testen: logo_mint.png / logo_grau.png / dimitlogo_transparent.png -->
+    <!-- Logo -->
     <button class="logo" (click)="scrollTo('hero')" aria-label="Dimit – Home">
-      <!--<img src="assets/logo/logo_mint.png"   alt="Dimit" height="38"> -->
+      <!--<img src="assets/logo/logo_mint.png" alt="Dimit" height="38"> -->
       <img src="assets/logo/logo_grau.png" alt="Dimit" height="38">
     </button>
 
-    <!-- Desktop navigation -->
-    <nav class="nav-links" aria-label="Main navigation">
+    <!-- Desktop Navigation -->
+    <nav class="nav-links" aria-label="Hauptnavigation">
       <button class="nav-link" (click)="scrollTo('about')">{{ lang.t()['nav.about'] }}</button>
       <button class="nav-link" (click)="scrollTo('services')">{{ lang.t()['nav.services'] }}</button>
       <button class="nav-link" (click)="scrollTo('projects')">{{ lang.t()['nav.projects'] }}</button>
       <button class="nav-link" (click)="scrollTo('contact')">{{ lang.t()['nav.contact'] }}</button>
     </nav>
 
-    <!-- Actions row -->
+    <!-- Actions (Desktop: Lang + Burger | Mobile: Lang + Burger) -->
     <div class="nav-actions">
-      <button class="lang-btn" (click)="lang.toggle()" aria-label="Toggle language">
+
+      <!-- Language Toggle – immer sichtbar -->
+      <button class="lang-btn" (click)="lang.toggle()" [attr.aria-label]="'Sprache wechseln zu ' + (lang.lang() === 'de' ? 'Englisch' : 'Deutsch')">
         <span [class.active]="lang.lang() === 'de'">DE</span>
         <span class="sep">/</span>
         <span [class.active]="lang.lang() === 'en'">EN</span>
       </button>
 
-      <button class="burger" [class.open]="menuOpen()" (click)="toggleMenu()" aria-label="Toggle menu"
-        aria-expanded="menuOpen()">
+      <!-- Hamburger – nur auf Mobile sichtbar -->
+      <button
+        class="burger"
+        [class.open]="menuOpen()"
+        (click)="toggleMenu()"
+        aria-label="Navigation öffnen/schließen"
+        [attr.aria-expanded]="menuOpen()"
+      >
         <span></span>
         <span></span>
         <span></span>
       </button>
     </div>
   </div>
-
-  <!-- Mobile menu overlay -->
-  <div class="mobile-nav" [class.open]="menuOpen()" aria-hidden="!menuOpen()">
-    <nav>
-      <button class="mobile-link" (click)="scrollTo('about')"> {{ lang.t()['nav.about'] }}</button>
-      <button class="mobile-link" (click)="scrollTo('services')">{{ lang.t()['nav.services'] }}</button>
-      <button class="mobile-link" (click)="scrollTo('projects')">{{ lang.t()['nav.projects'] }}</button>
-      <button class="mobile-link" (click)="scrollTo('contact')"> {{ lang.t()['nav.contact'] }}</button>
-    </nav>
-    <button class="lang-btn large" (click)="lang.toggle()">
-      <span [class.active]="lang.lang() === 'de'">DE</span>
-      <span class="sep">/</span>
-      <span [class.active]="lang.lang() === 'en'">EN</span>
-    </button>
-  </div>
 </header>
+
+<!-- Mobile Menu – außerhalb des <header> damit kein Overflow-Clip-Problem -->
+<div
+  class="mobile-nav"
+  [class.open]="menuOpen()"
+  [attr.aria-hidden]="!menuOpen()"
+  role="dialog"
+  aria-label="Mobile Navigation"
+>
+  <!-- Backdrop (Klick schließt das Menu) -->
+  <div class="mn-backdrop" (click)="closeMenu()"></div>
+
+  <!-- Menu Panel -->
+  <div class="mn-panel">
+
+    <!-- Links -->
+    <nav class="mn-links">
+      <button class="mn-link" (click)="scrollTo('about')"    [style.--i]="0">{{ lang.t()['nav.about']    }}</button>
+      <button class="mn-link" (click)="scrollTo('services')" [style.--i]="1">{{ lang.t()['nav.services'] }}</button>
+      <button class="mn-link" (click)="scrollTo('projects')" [style.--i]="2">{{ lang.t()['nav.projects'] }}</button>
+      <button class="mn-link" (click)="scrollTo('contact')"  [style.--i]="3">{{ lang.t()['nav.contact']  }}</button>
+    </nav>
+
+    <!-- Divider -->
+    <div class="mn-divider"></div>
+
+    <!-- Kontakt-Info -->
+    <div class="mn-contact">
+      <a href="mailto:dm@dimit.at" class="mn-contact-link">dm&#64;dimit.at</a>
+      <a href="tel:+436642178313"  class="mn-contact-link">+43 664 2178313</a>
+    </div>
+
+  </div>
+</div>

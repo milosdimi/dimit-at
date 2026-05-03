@@ -7,21 +7,15 @@
         <div class="profile-frame">
           <div class="profile-glow" aria-hidden="true"></div>
 
-          <!--
-            Tausche src zum Testen:
-              profil1.png            → klares Foto
-              profilbildschaten.png  → Foto mit Schatten-Effekt
-          -->
           <img
             class="profile-img"
             src="assets/img/profil1.png"
             alt="Milos Dimitrijević – Fullstack Developer"
           >
-          <!-- <img class="profile-img" src="assets/img/profilbildschaten.png" alt="Milos Dimitrijević"> -->
 
           <div class="profile-badge">
             <span class="badge-dot"></span>
-            Available for projects
+            {{ lang.t()['about.available'] }}
           </div>
         </div>
       </div>
@@ -35,15 +29,32 @@
           <p>{{ lang.t()['about.text'] }}</p>
         </div>
 
+        <!-- Stats row -->
+        <div class="about-stats" scrollAnimate="up" [saDelay]="100">
+          <div class="stat-item">
+            <span class="stat-num">{{ lang.t()['about.stat.exp'] }}</span>
+            <span class="stat-label">{{ lang.t()['about.stat.exp.label'] }}</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item">
+            <span class="stat-num">{{ lang.t()['about.stat.proj'] }}</span>
+            <span class="stat-label">{{ lang.t()['about.stat.proj.label'] }}</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item">
+            <span class="stat-num">{{ lang.t()['about.stat.tech'] }}</span>
+            <span class="stat-label">{{ lang.t()['about.stat.tech.label'] }}</span>
+          </div>
+        </div>
+
         <!-- Tech Stack ──────────────────────────────────────── -->
-        <div class="tech-section" scrollAnimate="up" [saDelay]="150">
+        <div class="tech-section" scrollAnimate="up" [saDelay]="200">
           <p class="tech-label">{{ lang.t()['about.stack'] }}</p>
 
           <div class="tech-grid">
             @for (t of tech; track t.name; let i = $index) {
 
               @if (t.icon) {
-                <!-- Icon-Kachel -->
                 <div class="tech-tile" [style.animation-delay]="(i * 40) + 'ms'">
                   <div class="tile-icon">
                     <img [src]="t.icon" [alt]="t.name" width="32" height="32">
@@ -51,7 +62,6 @@
                   <span class="tile-label">{{ t.name }}</span>
                 </div>
               } @else {
-                <!-- Fallback Text-Chip -->
                 <span class="tech-chip" [style.animation-delay]="(i * 40) + 'ms'">{{ t.name }}</span>
               }
 

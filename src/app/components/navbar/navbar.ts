@@ -8,7 +8,7 @@ import { LanguageService } from '../../services/language.service';
   styleUrl: './navbar.scss',
 })
 export class NavbarComponent {
-  lang = inject(LanguageService);
+  lang     = inject(LanguageService);
   scrolled  = signal(false);
   menuOpen  = signal(false);
 
@@ -17,15 +17,31 @@ export class NavbarComponent {
     this.scrolled.set(window.scrollY > 60);
   }
 
+  // Escape-Taste schließt das Mobile-Menu
+  @HostListener('window:keydown.escape')
+  onEscape(): void {
+    if (this.menuOpen()) this.closeMenu();
+  }
+
   toggleMenu(): void {
-    this.menuOpen.update(v => !v);
-    // Prevent body scroll while mobile menu is open
-    document.body.style.overflow = this.menuOpen() ? 'hidden' : '';
+    this.menuOpen() ? this.closeMenu() : this.openMenu();
+  }
+
+  private openMenu(): void {
+    this.menuOpen.set(true);
+    document.body.style.overflow = 'hidden';
+  }
+
+  closeMenu(): void {
+    this.menuOpen.set(false);
+    document.body.style.overflow = '';
   }
 
   scrollTo(id: string): void {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-    this.menuOpen.set(false);
-    document.body.style.overflow = '';
+    this.closeMenu();
+    // Kleiner Delay damit das Menu erst zuklappt, dann gescrollt wird
+    setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }, 50);
   }
 }

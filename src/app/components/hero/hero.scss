@@ -64,13 +64,18 @@
   z-index: 1;
   padding-top: var(--nav-height);
 
-  // Elements are invisible until .ready is applied
   .location-badge,
   .hero-sub,
   .hero-tagline,
   .hero-ctas {
     opacity: 0;
     transform: translateY(22px);
+    transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+  }
+
+  .hero-visual {
+    opacity: 0;
+    transform: translateX(40px);
     transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
   }
 
@@ -84,21 +89,37 @@
     .hero-sub        { opacity: 1; transform: translateY(0); transition-delay: 0.75s; }
     .hero-tagline    { opacity: 1; transform: translateY(0); transition-delay: 0.95s; }
     .hero-ctas       { opacity: 1; transform: translateY(0); transition-delay: 1.15s; }
+    .hero-visual     { opacity: 1; transform: translateX(0); transition-delay: 0.5s;  }
     .scroll-indicator{ opacity: 1; }
   }
 }
 
+// ── Inner two-column grid ─────────────────────────────────────
 .hero-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 72px;
+  align-items: center;
   padding-top: 90px;
   padding-bottom: 130px;
 
-  @media (max-width: 768px) {
-    padding-top: 60px;
+  @media (max-width: 1100px) {
+    grid-template-columns: 1fr 300px;
+    gap: 48px;
+  }
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    padding-top: 64px;
     padding-bottom: 100px;
   }
+}
+
+// ── Left column ───────────────────────────────────────────────
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 // ── Location badge ────────────────────────────────────────────
@@ -129,7 +150,7 @@
 // ── DIMIT letters ─────────────────────────────────────────────
 .hero-title {
   font-family: var(--font-heading);
-  font-size: clamp(5.5rem, 16vw, 13rem);
+  font-size: clamp(4.5rem, 8vw, 11rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
@@ -137,6 +158,10 @@
   display: flex;
   perspective: 700px;
   user-select: none;
+
+  @media (max-width: 900px) {
+    font-size: clamp(5rem, 22vw, 9rem);
+  }
 }
 
 .letter {
@@ -154,7 +179,7 @@
 
 // ── Subtitle & tagline ────────────────────────────────────────
 .hero-sub {
-  font-size: clamp(0.95rem, 2.2vw, 1.25rem);
+  font-size: clamp(0.9rem, 1.6vw, 1.1rem);
   font-weight: 400;
   color: var(--muted);
   margin-bottom: 14px;
@@ -163,12 +188,12 @@
 
 .hero-tagline {
   font-family: var(--font-heading);
-  font-size: clamp(1.2rem, 2.8vw, 1.9rem);
+  font-size: clamp(1.1rem, 2vw, 1.65rem);
   font-weight: 600;
   color: var(--text);
-  max-width: 680px;
+  max-width: 560px;
   line-height: 1.35;
-  margin-bottom: 52px;
+  margin-bottom: 48px;
 }
 
 // ── CTAs ──────────────────────────────────────────────────────
@@ -233,6 +258,74 @@
     transform: translateY(-3px);
   }
   &:active { transform: translateY(0); }
+}
+
+// ── Right column: Profile visual ──────────────────────────────
+.hero-visual {
+  position: relative;
+
+  @media (max-width: 900px) { display: none; }
+}
+
+.hv-frame {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  border: 1px solid rgba(120, 215, 195, 0.18);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 32px 80px rgba(0, 0, 0, 0.55),
+    0 0 80px rgba(120, 215, 195, 0.07);
+}
+
+.hv-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.hv-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(8, 46, 40, 0.5) 0%,
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+// Floating chips
+.hv-chip {
+  position: absolute;
+  padding: 7px 15px;
+  background: rgba(22, 22, 22, 0.88);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--muted);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  white-space: nowrap;
+  animation: float 6s ease-in-out infinite;
+
+  &--top {
+    top: 20px;
+    left: -32px;
+    color: var(--accent);
+    border-color: rgba(120, 215, 195, 0.28);
+    animation-delay: 0s;
+  }
+
+  &--bot {
+    bottom: 40px;
+    right: -28px;
+    animation-delay: -3s;
+  }
 }
 
 // ── Scroll indicator ──────────────────────────────────────────
