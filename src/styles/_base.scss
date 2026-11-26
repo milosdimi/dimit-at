@@ -49,7 +49,7 @@ body {
 ::-webkit-scrollbar        { width: 5px; }
 ::-webkit-scrollbar-track  { background: var(--bg-0); }
 ::-webkit-scrollbar-thumb  { background: var(--accent); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(120, 215, 195, 0.75); }
+::-webkit-scrollbar-thumb:hover { background: rgba(var(--accent-rgb), 0.75); }
 
 // Typography
 h1, h2, h3, h4, h5, h6 {
@@ -73,10 +73,36 @@ button {
 }
 
 // Selection
-::selection { background: rgba(120, 215, 195, 0.25); color: #fff; }
+::selection { background: rgba(var(--accent-rgb), 0.25); color: #fff; }
 
 // Focus
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+// Nur für Screenreader & Suchmaschinen sichtbar
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Anker-Scroll (/#contact) landet nicht unter der fixen Navbar
+section[id] { scroll-margin-top: var(--nav-height); }
+
+// Wer im System „Animationen reduzieren" eingestellt hat, bekommt keine Bewegung
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
 
 // ===================================================
 // LAYOUT UTILITIES
@@ -113,7 +139,7 @@ button {
     color: var(--accent);
     margin-bottom: 14px;
     padding: 5px 14px;
-    border: 1px solid rgba(120, 215, 195, 0.25);
+    border: 1px solid rgba(var(--accent-rgb), 0.25);
     border-radius: var(--r-full);
     background: var(--accent-10);
   }

@@ -1,0 +1,44 @@
+.t-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+
+  @media (max-width: 960px) { grid-template-columns: 1fr; max-width: 600px; margin: 0 auto; }
+}
+
+.t-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 32px 28px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+
+  blockquote {
+    flex: 1;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.88rem;
+    strong { color: var(--text); }
+    span, a { color: var(--muted); font-size: 0.82rem; }
+  }
+
+  &--placeholder {
+    border-style: dashed;
+    opacity: 0.6;
+    blockquote { color: var(--muted); font-style: italic; }
+  }
+}
+
+.stars {
+  color: #FBBF24;
+  letter-spacing: 3px;
+  font-size: 1rem;
+}

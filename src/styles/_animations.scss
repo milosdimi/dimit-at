@@ -41,12 +41,12 @@
 // Neon border pulse
 @keyframes pulseGlow {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(120, 215, 195, 0);
-    border-color: rgba(120, 215, 195, 0.2);
+    box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0);
+    border-color: rgba(var(--accent-rgb), 0.2);
   }
   50% {
-    box-shadow: 0 0 22px 4px rgba(120, 215, 195, 0.35);
-    border-color: rgba(120, 215, 195, 0.65);
+    box-shadow: 0 0 22px 4px rgba(var(--accent-rgb), 0.35);
+    border-color: rgba(var(--accent-rgb), 0.65);
   }
 }
 
@@ -97,6 +97,16 @@
 // Profile image border rotation
 @keyframes borderSpin {
   to { --angle: 360deg; }
+}
+
+// SVG-Linie zeichnet sich (stroke-dasharray/-offset = 1, pathLength="1")
+@keyframes drawLine {
+  to { stroke-dashoffset: 0; }
+}
+
+// Terminal-Cursor blinkt
+@keyframes blink {
+  50% { opacity: 0; }
 }
 
 // Badge entrance with slight bounce

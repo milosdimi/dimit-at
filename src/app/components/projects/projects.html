@@ -9,92 +9,89 @@
 
     <div class="projects-grid">
       @for (p of projects; track p.id; let i = $index) {
-        <article class="project-card" scrollAnimate="up" [saDelay]="i * 120">
 
-          <!-- ── Screenshot Preview ────────────────────────── -->
-          <div class="card-preview">
-            <img
-              class="preview-img"
-              [src]="p.screenshot"
-              [alt]="lang.t()[p.nameKey]"
-              loading="lazy"
-            >
-            <!-- Gradient overlay, wird auf hover transparenter -->
-            <div class="preview-overlay" [style.--c]="p.color"></div>
-            <!-- Nummer-Badge oben rechts -->
-            <span class="preview-number">0{{ i + 1 }}</span>
-            <!-- Live-Link direkt im Preview klickbar -->
-            <a
-              class="preview-link"
-              [href]="p.liveUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Live Demo öffnen"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                   stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
-                <polyline points="15 3 21 3 21 9"/>
-                <line x1="10" y1="14" x2="21" y2="3"/>
+        @if (p.placeholder) {
+          <!-- ── Platzhalter „Projekt folgt" ─────────────────── -->
+          <article class="project-card project-card--soon" scrollAnimate="up" [saDelay]="(i % 3) * 120">
+            <div class="card-preview soon-preview" aria-hidden="true">
+              <span class="preview-number">{{ i + 1 < 10 ? '0' : '' }}{{ i + 1 }}</span>
+              <svg class="soon-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <line x1="3" y1="9" x2="21" y2="9"/>
+                <line x1="12" y1="12.5" x2="12" y2="17.5"/><line x1="9.5" y1="15" x2="14.5" y2="15"/>
               </svg>
-            </a>
-          </div>
+            </div>
+            <div class="card-body">
+              <h3 class="project-name">{{ lang.t()['projects.soon.title'] }}</h3>
+              <p class="project-desc">{{ lang.t()['projects.soon.text'] }}</p>
+            </div>
+          </article>
 
-          <!-- ── Card Content ──────────────────────────────── -->
-          <div class="card-body">
-            <h3 class="project-name">{{ lang.t()[p.nameKey] }}</h3>
-            <p class="project-desc">{{ lang.t()[p.descKey] }}</p>
-
-            <div class="tech-tags">
-              @for (tech of p.tech; track tech) {
-                <span class="tag-chip" [style.--c]="p.color">{{ tech }}</span>
+        } @else {
+          <!-- ── Echtes Projekt ──────────────────────────────── -->
+          <article class="project-card" scrollAnimate="up" [saDelay]="(i % 3) * 120">
+            <div class="card-preview">
+              @if (p.screenshot) {
+                <img class="preview-img" [src]="p.screenshot" [alt]="p.name" loading="lazy" width="1280" height="720">
+              }
+              <div class="preview-overlay" [style.--c]="p.color"></div>
+              <span class="preview-number">{{ i + 1 < 10 ? '0' : '' }}{{ i + 1 }}</span>
+              @if (p.liveUrl) {
+                <a class="preview-link" [href]="p.liveUrl" target="_blank" rel="noopener noreferrer"
+                   [attr.aria-label]="lang.t()['projects.aria.live'] + ': ' + p.name">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+                  </svg>
+                </a>
               }
             </div>
-          </div>
 
-          <!-- ── Actions ───────────────────────────────────── -->
-          <div class="card-footer">
-            <a
-              class="btn-live"
-              [href]="p.liveUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              [style.--c]="p.color"
-            >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
-                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
-                <polyline points="15 3 21 3 21 9"/>
-                <line x1="10" y1="14" x2="21" y2="3"/>
-              </svg>
-              {{ lang.t()['projects.live'] }}
-            </a>
-            <a
-              class="btn-github"
-              [href]="p.githubUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385
-                  .6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41
-                  -.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23
-                  1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925
-                  0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23
-                  .96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23
-                  .66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925
-                  .435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57
-                  A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-              </svg>
-              {{ lang.t()['projects.github'] }}
-            </a>
-          </div>
+            <div class="card-body">
+              <div class="project-meta">
+                @if (p.category) { <span>{{ lang.t()['projects.cat.' + p.category] }}</span> }
+                @if (p.year) { <span>{{ p.year }}</span> }
+              </div>
+              <h3 class="project-name">{{ p.name }}</h3>
+              @if (p.descKey) { <p class="project-desc">{{ lang.t()[p.descKey] }}</p> }
 
-          <!-- Neon-Border auf Hover -->
-          <div class="card-glow-border" [style.--c]="p.color" aria-hidden="true"></div>
-        </article>
+              <div class="tech-tags">
+                @for (tech of p.tech ?? []; track tech) {
+                  <span class="tag-chip" [style.--c]="p.color">{{ tech }}</span>
+                }
+              </div>
+            </div>
+
+            <div class="card-footer">
+              @if (p.liveUrl) {
+                <a class="btn-live" [href]="p.liveUrl" target="_blank" rel="noopener noreferrer" [style.--c]="p.color">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+                  </svg>
+                  {{ lang.t()['projects.live'] }}
+                </a>
+              }
+              @if (p.githubUrl) {
+                <a class="btn-github" [href]="p.githubUrl" target="_blank" rel="noopener noreferrer">
+                  {{ lang.t()['projects.github'] }}
+                </a>
+              }
+            </div>
+
+            <div class="card-glow-border" [style.--c]="p.color" aria-hidden="true"></div>
+          </article>
+        }
       }
     </div>
+
+    <p class="portfolio-hint" scrollAnimate="up">
+      {{ lang.t()['projects.portfolio'] }}
+      <a href="https://dimit.cc/" target="_blank" rel="noopener">dimit.cc ↗</a>
+    </p>
 
   </div>
 </section>

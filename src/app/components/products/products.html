@@ -1,0 +1,84 @@
+<section class="section products-section" id="products">
+  <div class="container">
+
+    <header class="section-header" scrollAnimate="up">
+      <span class="tag">{{ lang.t()['products.tag'] }}</span>
+      <h2>{{ lang.t()['products.title'] }}</h2>
+      <p>{{ lang.t()['products.subtitle'] }}</p>
+    </header>
+
+    <!-- ── Fakturio ─────────────────────────────────────────── -->
+    <article class="product-card" scrollAnimate="up">
+      <div class="pc-text">
+        <div class="pc-head">
+          <img src="assets/products/fakturio/fakturio-mark.svg" alt="" width="44" height="44" class="pc-logo">
+          <div>
+            <h3>Fakturio</h3>
+            <span class="pc-kicker">{{ lang.t()['product.fakturio.kicker'] }}</span>
+          </div>
+          <span class="pc-live"><span class="dot"></span>{{ lang.t()['products.live'] }}</span>
+        </div>
+
+        <p class="pc-lead">{{ lang.t()['product.fakturio.lead'] }}</p>
+
+        <ul class="pc-features">
+          @for (f of fakturioFeatures; track f) {
+            <li>{{ lang.t()[f] }}</li>
+          }
+        </ul>
+
+        <div class="pc-prices">
+          <div class="price">
+            <strong>0 €</strong>
+            <span>{{ lang.t()['product.fakturio.basic'] }}</span>
+          </div>
+          <div class="price price--hl">
+            <strong>120 €</strong>
+            <span>{{ lang.t()['product.fakturio.premium'] }}</span>
+          </div>
+        </div>
+        <p class="pc-net">{{ lang.t()['product.fakturio.net'] }}</p>
+
+        <div class="pc-actions">
+          <a routerLink="/produkte/fakturio" class="btn-solid">
+            {{ lang.t()['products.more'] }}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+          <a href="https://fakturio.at/" target="_blank" rel="noopener" class="btn-line">
+            {{ lang.t()['products.visit'] }} ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="pc-visual">
+        <img class="shot" src="assets/products/fakturio/dashboard-dark-1080.webp"
+             srcset="assets/products/fakturio/dashboard-dark-720.webp 720w, assets/products/fakturio/dashboard-dark-1080.webp 1080w"
+             sizes="(max-width: 960px) 90vw, 600px"
+             width="1080" height="675" loading="lazy"
+             [alt]="lang.t()['product.fakturio.alt']">
+        <img class="phone" src="assets/products/fakturio/phone-dashboard-400.webp" alt="" width="400" height="866" loading="lazy">
+      </div>
+    </article>
+
+    <!-- ── Eigene Lösung ─────────────────────────────────────── -->
+    <article class="custom-card" scrollAnimate="up" [saDelay]="120">
+      <div class="cc-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+             stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+        </svg>
+      </div>
+      <div class="cc-text">
+        <h3>{{ lang.t()['products.custom.title'] }}</h3>
+        <p>{{ lang.t()['products.custom.text'] }}</p>
+      </div>
+      <button class="btn-line" (click)="contact.request('custom')">
+        {{ lang.t()['products.custom.cta'] }}
+      </button>
+    </article>
+
+  </div>
+</section>

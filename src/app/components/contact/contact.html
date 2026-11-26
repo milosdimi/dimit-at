@@ -24,7 +24,7 @@
             </span>
             <div>
               <div class="info-label">{{ lang.t()['contact.info.location'] }}</div>
-              <div class="info-value">Feldgasse 70, 6330 Kufstein, Österreich</div>
+              <div class="info-value">Feldgasse 70/2, 6330 Kufstein, {{ lang.t()['common.austria'] }}</div>
             </div>
           </div>
 
@@ -39,7 +39,6 @@
             <div>
               <div class="info-label">{{ lang.t()['contact.info.email'] }}</div>
               <a class="info-value link" href="mailto:dm@dimit.at">dm&#64;dimit.at</a>
-              <a class="info-value link" href="mailto:dm@dimit.cc">dm&#64;dimit.cc</a>
             </div>
           </div>
 
@@ -137,6 +136,16 @@
           </div>
 
           <div class="field">
+            <label for="cf-topic">{{ lang.t()['contact.form.topic'] }}</label>
+            <select id="cf-topic" formControlName="topic" [class.highlight]="highlightTopic()">
+              <option value="">{{ lang.t()['contact.form.topic.none'] }}</option>
+              @for (t of topics; track t.id) {
+                <option [value]="t.id">{{ lang.t()[t.labelKey] }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="field">
             <label for="cf-message">{{ lang.t()['contact.form.message'] }}</label>
             <textarea
               id="cf-message"
@@ -149,13 +158,37 @@
             }
           </div>
 
-          @if (sent()) {
-            <div class="success-msg">
+          <!-- Honeypot: für Menschen unsichtbar, Bots füllen es aus → Mail wird verworfen -->
+          <div class="hp" aria-hidden="true">
+            <label for="cf-website">Website</label>
+            <input id="cf-website" type="text" formControlName="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="field field--check">
+            <label class="check">
+              <input type="checkbox" formControlName="privacy" [class.error]="isInvalid(privacy)">
+              <span>
+                {{ lang.t()['contact.form.privacy.before'] }}<a routerLink="/datenschutz">{{ lang.t()['contact.form.privacy.link'] }}</a>{{ lang.t()['contact.form.privacy.after'] }}
+              </span>
+            </label>
+            @if (isInvalid(privacy)) {
+              <span class="err-msg">{{ lang.t()['contact.err.privacy'] }}</span>
+            }
+          </div>
+
+          @if (status() === 'sent') {
+            <div class="success-msg" role="status">
               ✓ {{ lang.t()['contact.form.sent'] }}
             </div>
           } @else {
-            <button type="submit" class="submit-btn" [disabled]="sending()">
-              @if (sending()) {
+            @if (status() === 'error') {
+              <div class="error-msg" role="alert">
+                {{ lang.t()['contact.form.error'] }}
+                <a href="mailto:dm@dimit.at">dm&#64;dimit.at</a>
+              </div>
+            }
+            <button type="submit" class="submit-btn" [disabled]="status() === 'sending'">
+              @if (status() === 'sending') {
                 <span class="spinner"></span>
                 {{ lang.t()['contact.form.sending'] }}
               } @else {

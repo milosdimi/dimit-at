@@ -4,27 +4,18 @@ import {
   HostListener,
   OnInit,
   ViewChild,
+  inject,
 } from '@angular/core';
+import { RouterOutlet }     from '@angular/router';
+import { ViewportScroller } from '@angular/common';
 import { NavbarComponent }  from './components/navbar/navbar';
-import { HeroComponent }    from './components/hero/hero';
-import { AboutComponent }   from './components/about/about';
-import { ServicesComponent } from './components/services/services';
-import { ProjectsComponent } from './components/projects/projects';
-import { ContactComponent } from './components/contact/contact';
 import { FooterComponent }  from './components/footer/footer';
+import { SeoService }       from './services/seo.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [
-    NavbarComponent,
-    HeroComponent,
-    AboutComponent,
-    ServicesComponent,
-    ProjectsComponent,
-    ContactComponent,
-    FooterComponent,
-  ],
+  imports: [RouterOutlet, NavbarComponent, FooterComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -33,6 +24,12 @@ export class App implements OnInit {
   @ViewChild('cursorRing', { static: true }) cursorRing!: ElementRef<HTMLElement>;
 
   private isMobile = false;
+
+  constructor() {
+    inject(SeoService).init();
+    // Anker-Sprünge (/#contact) landen unter der fixen Navbar (72px)
+    inject(ViewportScroller).setOffset([0, 72]);
+  }
 
   ngOnInit(): void {
     this.isMobile = window.matchMedia('(max-width: 768px)').matches;

@@ -2,30 +2,109 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <title>Dimit – Milos Dimitrijević | Fullstack Developer Kufstein</title>
+  <title>Dimit – Fullstack Developer in Kufstein | Websites, Web-Apps & Software</title>
   <base href="/">
-
-  <!-- SEO -->
-  <meta name="description" content="Milos Dimitrijević – Fullstack Developer aus Kufstein, Österreich. Webentwicklung, Web-Apps, Android-Apps, SEO und mehr. Alles aus einer Hand.">
-  <meta name="keywords" content="Fullstack Developer, Webentwicklung, Angular, Kufstein, Österreich, Dimit">
-  <meta name="author" content="Milos Dimitrijević">
-
-  <!-- Viewport -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Dimit – Fullstack Developer Kufstein">
-  <meta property="og:description" content="Web. Apps. IT. – Aus Kufstein für die Welt.">
+  <!-- SEO -->
+  <meta name="description" content="Dimit – Milos Dimitrijević, Fullstack Developer aus Kufstein (Tirol). Websites, Web-Apps, Software & Apps für Unternehmen und Privatpersonen – alles aus einer Hand. Entwickler der Rechnungssoftware Fakturio.">
+  <meta name="author" content="Milos Dimitrijević">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://dimit.at/">
+
+  <!-- Open Graph / Link-Vorschau -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dimit">
+  <meta property="og:title" content="Dimit – Fullstack Developer in Kufstein">
+  <meta property="og:description" content="Websites, Web-Apps & Software aus einer Hand. Dimit does it.">
+  <meta property="og:url" content="https://dimit.at/">
+  <meta property="og:image" content="https://dimit.at/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:locale" content="de_AT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="sr_RS">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Dimitdev">
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- Favicons (aus src/assets/logo/kit/favicon) -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#0F172A">
 
-  <!-- Fonts loaded locally via @font-face in styles/_base.scss -->
+  <!-- Fonts: lokal per @font-face in styles/_base.scss (DSGVO) -->
 
-  <!-- Theme color -->
-  <meta name="theme-color" content="#1c1c1c">
+  <!-- Strukturierte Daten für Google & KI-Suchmaschinen (SEO + GEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://dimit.at/#business",
+        "name": "Dimit",
+        "slogan": "Dimit does it.",
+        "description": "Fullstack-Entwicklung aus Kufstein: Websites, Web-Apps, individuelle Software, Apps, SEO und Hosting für Unternehmen und Privatpersonen.",
+        "url": "https://dimit.at/",
+        "logo": "https://dimit.at/android-chrome-512x512.png",
+        "image": "https://dimit.at/og-image.png",
+        "email": "dm@dimit.at",
+        "telephone": "+43 664 2178313",
+        "vatID": "ATU79325758",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Feldgasse 70/2",
+          "postalCode": "6330",
+          "addressLocality": "Kufstein",
+          "addressRegion": "Tirol",
+          "addressCountry": "AT"
+        },
+        "areaServed": ["Kufstein", "Tirol", "Österreich", "Deutschland", "Serbien"],
+        "knowsLanguage": ["de", "en", "sr"],
+        "founder": { "@id": "https://dimit.at/#person" },
+        "sameAs": [
+          "https://dimit.cc/",
+          "https://github.com/milosdimi",
+          "https://www.linkedin.com/in/milos-dimitrijevic-35a552195/",
+          "https://www.instagram.com/dimit.cc/",
+          "https://www.facebook.com/profile.php?id=61557717354333",
+          "https://x.com/Dimitdev"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://dimit.at/#person",
+        "name": "Milos Dimitrijević",
+        "jobTitle": "Fullstack Developer",
+        "worksFor": { "@id": "https://dimit.at/#business" },
+        "url": "https://dimit.at/",
+        "sameAs": [
+          "https://dimit.cc/",
+          "https://github.com/milosdimi",
+          "https://www.linkedin.com/in/milos-dimitrijevic-35a552195/"
+        ],
+        "knowsAbout": ["Angular", "TypeScript", "Python", "Django", "Supabase", "Firebase", "n8n", "SEO", "Webentwicklung"]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Fakturio",
+        "url": "https://fakturio.at/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Rechnungssoftware für österreichische Kleinunternehmer: Rechnungen, Angebote, Mahnwesen, EPC-QR-Code.",
+        "author": { "@id": "https://dimit.at/#person" },
+        "offers": [
+          { "@type": "Offer", "price": "120.00", "priceCurrency": "EUR", "description": "Jahreslizenz, netto" },
+          { "@type": "Offer", "price": "10.00", "priceCurrency": "EUR", "description": "Monatlich, netto" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <app-root></app-root>

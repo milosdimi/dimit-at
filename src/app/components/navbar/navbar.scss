@@ -16,7 +16,7 @@
 
   // Beim Scrollen: Glas-Effekt
   &.scrolled {
-    background: rgba(22, 22, 22, 0.88);
+    background: rgba(var(--bg-rgb), 0.88);
     backdrop-filter: blur(24px) saturate(1.6);
     -webkit-backdrop-filter: blur(24px) saturate(1.6);
     box-shadow: 0 1px 0 var(--border), 0 8px 40px rgba(0, 0, 0, 0.5);
@@ -24,7 +24,7 @@
 
   // Wenn Menu offen: immer Hintergrund zeigen (auch wenn nicht gescrollt)
   &.menu-open {
-    background: rgba(22, 22, 22, 0.96);
+    background: rgba(var(--bg-rgb), 0.96);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
   }
@@ -110,29 +110,31 @@
 }
 
 // Language Toggle – sichtbar auf Desktop + Mobile
-.lang-btn {
+.lang-switch {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 6px 12px;
+  padding: 3px;
   border: 1px solid var(--border);
   border-radius: var(--r-full);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  transition: border-color var(--t-fast), color var(--t-fast), background var(--t-fast);
-  cursor: pointer;
 
-  &:hover {
-    border-color: var(--accent);
-    color: var(--text);
-    background: var(--accent-10);
+  button {
+    padding: 4px 9px;
+    border-radius: var(--r-full);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    transition: color var(--t-fast), background var(--t-fast);
+
+    &:hover { color: var(--text); }
+
+    &.active {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
   }
 
-  span       { transition: color var(--t-fast); }
-  .active    { color: var(--accent); }
-  .sep       { color: rgba(255, 255, 255, 0.18); font-weight: 300; }
+  @media (max-width: 380px) { button { padding: 4px 7px; } }
 }
 
 // ── Hamburger ─────────────────────────────────────────────────
@@ -200,7 +202,7 @@
       }
 
       // Staggered Link-Animation
-      @for $i from 0 through 3 {
+      @for $i from 0 through 4 {
         .mn-link:nth-child(#{$i + 1}) {
           opacity: 1;
           transform: translateX(0);
@@ -236,7 +238,7 @@
   right: 0;
   bottom: 0;
 
-  background: rgba(18, 18, 18, 0.98);
+  background: rgba(var(--bg-rgb), 0.98);
   border-left: 1px solid var(--border);
   padding: calc(var(--nav-height) + 32px) 32px 48px;
   display: flex;

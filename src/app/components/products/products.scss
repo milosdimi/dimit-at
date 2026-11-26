@@ -1,0 +1,181 @@
+.products-section {
+  background: linear-gradient(180deg, var(--bg-0) 0%, rgba(var(--deep-rgb), 0.12) 50%, var(--bg-0) 100%);
+}
+
+// ── Fakturio-Karte ────────────────────────────────────────────
+.product-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 48px;
+  align-items: center;
+  padding: 48px;
+  background: var(--glass-bg);
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 70% at 100% 50%, rgba(var(--accent-rgb), 0.1), transparent 70%);
+    pointer-events: none;
+  }
+
+  @media (max-width: 960px) { grid-template-columns: 1fr; padding: 32px 24px; gap: 36px; }
+}
+
+.pc-text { position: relative; z-index: 1; }
+
+.pc-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+
+  h3 { font-size: 1.8rem; letter-spacing: -0.01em; }
+}
+
+.pc-logo { width: 44px; height: 44px; border-radius: 11px; }
+
+.pc-kicker {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.pc-live {
+  margin-left: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--r-full);
+  background: var(--accent-15);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulseGlow 2.4s ease-in-out infinite;
+  }
+}
+
+.pc-lead { font-size: 1rem; margin-bottom: 22px; }
+
+.pc-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+
+  li {
+    padding: 6px 12px;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--r-full);
+    background: rgba(255, 255, 255, 0.03);
+    font-size: 0.78rem;
+    color: var(--text);
+  }
+}
+
+.pc-prices {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.price {
+  flex: 1;
+  min-width: 170px;
+  padding: 14px 18px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-md);
+
+  strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    color: var(--text);
+    line-height: 1.1;
+  }
+  span { font-size: 0.8rem; color: var(--muted); }
+
+  &--hl {
+    border-color: rgba(var(--accent-rgb), 0.45);
+    background: var(--accent-5);
+    strong { color: var(--accent); }
+  }
+}
+
+.pc-net { font-size: 0.75rem; margin: 8px 0 28px; opacity: 0.8; }
+
+.pc-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+// Screenshots
+.pc-visual {
+  position: relative;
+  z-index: 1;
+  padding-right: 48px;
+
+  @media (max-width: 960px) { padding-right: 32px; }
+}
+
+.shot {
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-md);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+  transition: transform var(--t-slow) var(--ease);
+}
+
+.phone {
+  position: absolute;
+  right: 0;
+  bottom: -24px;
+  width: 26%;
+  height: auto;
+  border-radius: 18px;
+  border: 3px solid #1E293B;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
+  animation: float 6s ease-in-out infinite;
+}
+
+.product-card:hover .shot { transform: translateY(-4px); }
+
+// ── Eigene Lösung ─────────────────────────────────────────────
+.custom-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 24px;
+  padding: 28px 32px;
+  border: 1.5px dashed rgba(var(--accent-rgb), 0.3);
+  border-radius: var(--r-lg);
+  background: rgba(var(--accent-rgb), 0.03);
+
+  h3 { font-size: 1.15rem; margin-bottom: 4px; }
+  p  { font-size: 0.92rem; }
+  .cc-text { flex: 1; }
+
+  @media (max-width: 700px) { flex-direction: column; align-items: flex-start; padding: 24px; }
+}
+
+.cc-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px; height: 52px;
+  border-radius: var(--r-md);
+  background: var(--accent-10);
+  color: var(--accent);
+}

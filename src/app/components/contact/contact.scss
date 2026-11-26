@@ -1,6 +1,6 @@
 // Contact Section
 .contact-section {
-  background: linear-gradient(180deg, var(--bg-0) 0%, rgba(8, 70, 59, 0.06) 100%);
+  background: linear-gradient(180deg, var(--bg-0) 0%, rgba(var(--deep-rgb), 0.06) 100%);
 }
 
 .contact-grid {
@@ -31,7 +31,7 @@
   transition: border-color var(--t-fast), background var(--t-fast);
 
   &:hover {
-    border-color: rgba(120, 215, 195, 0.25);
+    border-color: rgba(var(--accent-rgb), 0.25);
     background: var(--glass-bg-hover);
   }
 }
@@ -44,7 +44,7 @@
   width: 36px;
   height: 36px;
   background: var(--accent-10);
-  border: 1px solid rgba(120, 215, 195, 0.2);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
   border-radius: var(--r-sm);
   color: var(--accent);
   margin-top: 2px;
@@ -91,7 +91,7 @@
 
   &:hover {
     color: var(--accent);
-    border-color: rgba(120, 215, 195, 0.35);
+    border-color: rgba(var(--accent-rgb), 0.35);
     background: var(--accent-10);
     box-shadow: var(--glow-sm);
     transform: translateY(-3px);
@@ -119,7 +119,8 @@
   }
 
   input,
-  textarea {
+  textarea,
+  select {
     width: 100%;
     padding: 13px 16px;
     background: var(--glass-bg);
@@ -136,25 +137,25 @@
 
     &:focus {
       border-color: var(--accent);
-      background: rgba(120, 215, 195, 0.04);
-      box-shadow: 0 0 0 3px rgba(120, 215, 195, 0.1);
+      background: rgba(var(--accent-rgb), 0.04);
+      box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.1);
     }
 
-    &.error { border-color: #f87171; }
+    &.error { border-color: var(--error); }
   }
 }
 
 .err-msg {
   font-size: 0.78rem;
-  color: #f87171;
+  color: var(--error);
   margin-top: -2px;
 }
 
 // Success message
 .success-msg {
   padding: 16px 20px;
-  background: rgba(120, 215, 195, 0.12);
-  border: 1px solid rgba(120, 215, 195, 0.3);
+  background: rgba(var(--accent-rgb), 0.12);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
   border-radius: var(--r-md);
   color: var(--accent);
   font-weight: 600;
@@ -170,7 +171,7 @@
   gap: 10px;
   padding: 15px 32px;
   background: var(--accent);
-  color: #0b2e28;
+  color: var(--on-accent);
   border-radius: var(--r-full);
   font-size: 1rem;
   font-weight: 700;
@@ -191,7 +192,7 @@
   }
 
   &:not(:disabled):hover {
-    background: #8de8d4;
+    background: var(--accent-light);
     box-shadow: var(--glow-md);
     transform: translateY(-3px);
 
@@ -213,12 +214,73 @@
 .spinner {
   display: inline-block;
   width: 16px; height: 16px;
-  border: 2px solid rgba(11, 46, 40, 0.3);
-  border-top-color: #0b2e28;
+  border: 2px solid rgba(var(--on-accent-rgb), 0.3);
+  border-top-color: var(--on-accent);
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
 
 @keyframes spin {
   to { transform: rotate(360deg); }
+}
+
+// Honeypot – für Menschen unsichtbar, aber nicht display:none (manche Bots erkennen das)
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px; height: 1px;
+  overflow: hidden;
+}
+
+// Datenschutz-Checkbox
+.field .check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+
+  input {
+    flex-shrink: 0;
+    width: 18px; height: 18px;
+    margin-top: 2px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    &.error { outline: 1.5px solid var(--error); outline-offset: 2px; }
+  }
+  a { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+// Fehlermeldung beim Senden
+.error-msg {
+  padding: 14px 18px;
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: var(--r-md);
+  color: var(--error);
+  font-size: 0.9rem;
+
+  a { color: var(--text); text-decoration: underline; }
+}
+
+// Themen-Auswahl
+select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 40px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2334D399' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 16px center !important;
+
+  option { background: var(--bg-0); color: var(--text); }
+
+  &.highlight {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.25) !important;
+  }
 }

@@ -1,6 +1,6 @@
 // Footer
 .footer {
-  background: rgba(8, 8, 8, 0.98);
+  background: rgba(var(--bg-rgb), 0.98);
   border-top: 1px solid var(--border);
 }
 
@@ -30,7 +30,7 @@
   padding: 0;
   transition: opacity var(--t-fast);
   &:hover { opacity: 0.75; }
-  img { height: 30px; width: auto; }
+  img { height: 34px; width: auto; }
 }
 
 .footer-tagline {
@@ -43,6 +43,7 @@
 
 .footer-social {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: 4px;
 }
@@ -60,7 +61,7 @@
 
   &:hover {
     color: var(--accent);
-    border-color: rgba(120, 215, 195, 0.3);
+    border-color: rgba(var(--accent-rgb), 0.3);
     background: var(--accent-10);
     transform: translateY(-2px);
   }
@@ -89,13 +90,6 @@
     line-height: 1.5;
   }
 
-  button {
-    color: var(--muted);
-    font-size: 0.88rem;
-    transition: color var(--t-fast);
-    &:hover { color: var(--accent); }
-  }
-
   a {
     color: var(--muted);
     font-size: 0.88rem;
@@ -104,9 +98,9 @@
   }
 }
 
-.legal-list li {
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.4);
+.footer-col .addr {
+  font-size: 0.82rem;
+  color: rgba(226, 232, 240, 0.45);
   line-height: 1.6;
 }
 
@@ -125,7 +119,7 @@
 
   p {
     font-size: 0.82rem;
-    color: rgba(255, 255, 255, 0.35);
+    color: rgba(226, 232, 240, 0.45);
   }
 }
 

@@ -1,17 +1,30 @@
+/**
+ * Leistungen. Texte stehen in src/app/i18n/<sprache>.ts unter `svc.<id>.title|desc|b1..b3`.
+ * Neue Leistung: hier eintragen + Texte + Icon in services.ts (ICON_MAP).
+ */
 export interface ServiceItem {
   id: string;
-  titleKey: string;
-  descKey: string;
-  icon: string; // name key resolved in component
+  bullets: number; // Anzahl Aufzählungspunkte (svc.<id>.b1 … bN)
 }
 
 export const SERVICES: ServiceItem[] = [
-  { id: 'web',      titleKey: 's1.title', descKey: 's1.desc', icon: 'web'      },
-  { id: 'webapp',   titleKey: 's2.title', descKey: 's2.desc', icon: 'webapp'   },
-  { id: 'android',  titleKey: 's3.title', descKey: 's3.desc', icon: 'android'  },
-  { id: 'seo',      titleKey: 's4.title', descKey: 's4.desc', icon: 'seo'      },
-  { id: 'social',   titleKey: 's5.title', descKey: 's5.desc', icon: 'social'   },
-  { id: 'stream',   titleKey: 's6.title', descKey: 's6.desc', icon: 'stream'   },
-  { id: 'it',       titleKey: 's7.title', descKey: 's7.desc', icon: 'it'       },
-  { id: 'hosting',  titleKey: 's8.title', descKey: 's8.desc', icon: 'hosting'  },
+  { id: 'web',        bullets: 3 },
+  { id: 'webapp',     bullets: 3 },
+  { id: 'app',        bullets: 3 },
+  { id: 'automation', bullets: 3 },
+  { id: 'backend',    bullets: 3 },
+  { id: 'seo',        bullets: 3 },
+  { id: 'hosting',    bullets: 3 },
+  { id: 'care',       bullets: 3 },
+];
+
+/**
+ * Auswahl „Worum geht es?" im Kontaktformular.
+ * Die Leistungen nutzen ihre Titel (svc.<id>.title), der Rest topic.<id>.
+ */
+export const CONTACT_TOPICS: { id: string; labelKey: string }[] = [
+  ...SERVICES.map(s => ({ id: s.id, labelKey: `svc.${s.id}.title` })),
+  { id: 'fakturio', labelKey: 'topic.fakturio' },
+  { id: 'custom',   labelKey: 'topic.custom'   },
+  { id: 'other',    labelKey: 'topic.other'    },
 ];

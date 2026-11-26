@@ -1,0 +1,156 @@
+<!-- ── Hero ──────────────────────────────────────────────────── -->
+<section class="fk-hero">
+  <div class="container fk-hero-inner">
+    <div class="fk-hero-text">
+      <a routerLink="/" fragment="products" class="back">← {{ lang.t()['legal.back'] }}</a>
+
+      <div class="fk-brand">
+        <img src="assets/products/fakturio/fakturio-mark.svg" alt="" width="52" height="52">
+        <span>{{ lang.t()['fk.kicker'] }}</span>
+      </div>
+
+      <h1>{{ lang.t()['fk.h1'] }}</h1>
+      <p class="fk-lead">{{ lang.t()['fk.lead'] }}</p>
+
+      <div class="fk-ctas">
+        <a [href]="url" target="_blank" rel="noopener" class="btn-solid">
+          {{ lang.t()['fk.cta.trial'] }}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+        <button class="btn-line" (click)="contact.request('fakturio')">{{ lang.t()['fk.cta.question'] }}</button>
+      </div>
+
+      <ul class="fk-checks">
+        <li>{{ lang.t()['fk.check1'] }}</li>
+        <li>{{ lang.t()['fk.check2'] }}</li>
+        <li>{{ lang.t()['fk.check3'] }}</li>
+      </ul>
+    </div>
+
+    <div class="fk-hero-visual">
+      <img class="shot" src="assets/products/fakturio/dashboard-dark-1080.webp"
+           srcset="assets/products/fakturio/dashboard-dark-720.webp 720w, assets/products/fakturio/dashboard-dark-1080.webp 1080w"
+           sizes="(max-width: 960px) 92vw, 620px" width="1080" height="675"
+           [alt]="lang.t()['product.fakturio.alt']">
+      <img class="phone" src="assets/products/fakturio/phone-dashboard-400.webp" alt="" width="400" height="866">
+    </div>
+  </div>
+</section>
+
+<!-- ── Funktionen ────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <header class="section-header" scrollAnimate="up">
+      <span class="tag">{{ lang.t()['fk.features.tag'] }}</span>
+      <h2>{{ lang.t()['fk.features.title'] }}</h2>
+    </header>
+
+    <div class="fk-features">
+      @for (f of features; track f.n) {
+        <div class="fk-feature" scrollAnimate="up" [saDelay]="(f.n % 3) * 80">
+          <span class="fk-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                 stroke-linecap="round" stroke-linejoin="round"><path [attr.d]="f.icon"/></svg>
+          </span>
+          <h3>{{ lang.t()['fk.f' + f.n + '.title'] }}</h3>
+          <p>{{ lang.t()['fk.f' + f.n + '.text'] }}</p>
+        </div>
+      }
+    </div>
+
+    <div class="fk-shots">
+      @for (s of shots; track s.src; let i = $index) {
+        <figure scrollAnimate="up" [saDelay]="i * 100">
+          <img [src]="s.src" width="720" height="510" loading="lazy" [alt]="lang.t()['fk.shot' + (i + 1)]">
+          <figcaption>{{ lang.t()['fk.shot' + (i + 1)] }}</figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ── Länder ────────────────────────────────────────────────── -->
+<section class="section fk-countries-section">
+  <div class="container">
+    <header class="section-header" scrollAnimate="up">
+      <span class="tag">{{ lang.t()['fk.countries.tag'] }}</span>
+      <h2>{{ lang.t()['fk.countries.title'] }}</h2>
+    </header>
+
+    <div class="fk-countries">
+      @for (c of countries; track c.code; let i = $index) {
+        <div class="fk-country" scrollAnimate="up" [saDelay]="i * 100">
+          <h3><span class="cc" aria-hidden="true">{{ c.code.toUpperCase() }}</span> {{ lang.t()['fk.' + c.code + '.name'] }}</h3>
+          <ul>
+            <li>{{ lang.t()['fk.' + c.code + '.l1'] }}</li>
+            <li>{{ lang.t()['fk.' + c.code + '.l2'] }}</li>
+            <li>{{ lang.t()['fk.' + c.code + '.l3'] }}</li>
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ── Preise ────────────────────────────────────────────────── -->
+<section class="section" id="preise">
+  <div class="container">
+    <header class="section-header" scrollAnimate="up">
+      <span class="tag">{{ lang.t()['fk.pricing.tag'] }}</span>
+      <h2>{{ lang.t()['fk.pricing.title'] }}</h2>
+      <p>{{ lang.t()['fk.pricing.lead'] }}</p>
+    </header>
+
+    <div class="fk-plans">
+      <div class="plan" scrollAnimate="left">
+        <h3>{{ lang.t()['fk.basic.name'] }}</h3>
+        <div class="plan-price">{{ lang.t()['fk.basic.price'] }}</div>
+        <div class="plan-period">{{ lang.t()['fk.basic.period'] }}</div>
+        <ul>
+          @for (n of [1, 2, 3, 4]; track n) { <li>{{ lang.t()['fk.basic.f' + n] }}</li> }
+        </ul>
+        <a [href]="url" target="_blank" rel="noopener" class="btn-line">{{ lang.t()['fk.cta.trial'] }}</a>
+      </div>
+
+      <div class="plan plan--hl" scrollAnimate="right">
+        <span class="plan-badge">{{ lang.t()['fk.premium.badge'] }}</span>
+        <h3>{{ lang.t()['fk.premium.name'] }}</h3>
+        <div class="plan-price">{{ lang.t()['fk.premium.price'] }}</div>
+        <div class="plan-period">{{ lang.t()['fk.premium.period'] }}</div>
+        <ul>
+          @for (n of [1, 2, 3, 4, 5]; track n) { <li>{{ lang.t()['fk.premium.f' + n] }}</li> }
+        </ul>
+        <a [href]="url" target="_blank" rel="noopener" class="btn-solid">{{ lang.t()['fk.cta.trial'] }}</a>
+      </div>
+    </div>
+    <p class="fk-note">{{ lang.t()['fk.pricing.note'] }}</p>
+  </div>
+</section>
+
+<!-- ── FAQ ───────────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <header class="section-header" scrollAnimate="up">
+      <span class="tag">FAQ</span>
+      <h2>{{ lang.t()['fk.faq.title'] }}</h2>
+    </header>
+    <app-faq prefix="fk.faq" [count]="5" />
+  </div>
+</section>
+
+<!-- ── Abschluss-CTA ─────────────────────────────────────────── -->
+<section class="fk-final">
+  <div class="container">
+    <div class="fk-final-box" scrollAnimate="scale">
+      <h2>{{ lang.t()['fk.final.title'] }}</h2>
+      <p>{{ lang.t()['fk.final.text'] }}</p>
+      <div class="fk-ctas">
+        <a [href]="url" target="_blank" rel="noopener" class="btn-solid">{{ lang.t()['fk.cta.trial'] }}</a>
+        <button class="btn-line" (click)="contact.request('fakturio')">{{ lang.t()['fk.cta.question'] }}</button>
+      </div>
+    </div>
+  </div>
+</section>

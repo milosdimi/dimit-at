@@ -1,43 +1,42 @@
+/**
+ * Projekte im Portfolio.
+ *
+ * Neues Projekt eintragen = einen Platzhalter ersetzen, z. B.:
+ *
+ *   {
+ *     id: 'carclean',
+ *     category: 'client',
+ *     name: 'CarClean',                       // Eigenname, wird nicht übersetzt
+ *     descKey: 'proj.carclean.desc',          // Text in i18n/de.ts + en.ts
+ *     tech: ['Angular', 'SCSS', 'SEO'],
+ *     year: 2025,
+ *     liveUrl: 'https://carclean.cc/',
+ *     screenshot: 'assets/projects/carclean.webp',  // 16:9, z. B. 1280×720
+ *     color: '#34D399',
+ *   },
+ */
+export type ProjectCategory = 'client' | 'product' | 'own';
+
 export interface Project {
   id: string;
-  nameKey: string;
-  descKey: string;
-  tech: string[];
-  liveUrl: string;
-  githubUrl: string;
-  color: string;
-  screenshot: string;
+  /** true = „Projekt folgt"-Karte */
+  placeholder?: boolean;
+  category?: ProjectCategory;
+  name?: string;
+  descKey?: string;
+  tech?: string[];
+  year?: number;
+  liveUrl?: string;
+  githubUrl?: string;   // optional – Kundenprojekte haben meist keins
+  screenshot?: string;
+  color?: string;
 }
 
 export const PROJECTS: Project[] = [
-  {
-    id: 'join',
-    nameKey: 'p1.name',
-    descKey: 'p1.desc',
-    tech: ['JavaScript', 'HTML', 'CSS'],
-    liveUrl: 'https://join.dimit.cc/',
-    githubUrl: 'https://github.com/milosdimi/join-kanban',
-    color: '#78d7c3',
-    screenshot: 'assets/projects/join-kanban.png',
-  },
-  {
-    id: 'pollo',
-    nameKey: 'p2.name',
-    descKey: 'p2.desc',
-    tech: ['JavaScript', 'HTML', 'CSS', 'OOP'],
-    liveUrl: 'https://pollo.dimit.cc/',
-    githubUrl: 'https://github.com/milosdimi/el_pollo_final',
-    color: '#f6c94e',
-    screenshot: 'assets/projects/el-pollo-loco-game.png',
-  },
-  {
-    id: 'pollapp',
-    nameKey: 'p3.name',
-    descKey: 'p3.desc',
-    tech: ['Angular', 'TypeScript', 'Firebase'],
-    liveUrl: 'https://pollapp.dimit.cc/',
-    githubUrl: 'https://github.com/milosdimi/angular-pollapp',
-    color: '#78d7c3',
-    screenshot: 'assets/projects/pollapp.png',
-  },
+  { id: 'soon-1', placeholder: true },
+  { id: 'soon-2', placeholder: true },
+  { id: 'soon-3', placeholder: true },
+  { id: 'soon-4', placeholder: true },
+  { id: 'soon-5', placeholder: true },
+  { id: 'soon-6', placeholder: true },
 ];

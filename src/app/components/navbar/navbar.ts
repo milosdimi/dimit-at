@@ -1,5 +1,6 @@
 import { Component, HostListener, inject, signal } from '@angular/core';
-import { LanguageService } from '../../services/language.service';
+import { LANGUAGES, LanguageService } from '../../services/language.service';
+import { ScrollService } from '../../services/scroll.service';
 
 @Component({
   selector: 'app-navbar',
@@ -9,6 +10,8 @@ import { LanguageService } from '../../services/language.service';
 })
 export class NavbarComponent {
   lang     = inject(LanguageService);
+  private scroll = inject(ScrollService);
+  readonly languages = LANGUAGES;
   scrolled  = signal(false);
   menuOpen  = signal(false);
 
@@ -40,8 +43,6 @@ export class NavbarComponent {
   scrollTo(id: string): void {
     this.closeMenu();
     // Kleiner Delay damit das Menu erst zuklappt, dann gescrollt wird
-    setTimeout(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-    }, 50);
+    setTimeout(() => this.scroll.to(id), 50);
   }
 }

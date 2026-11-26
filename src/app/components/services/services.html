@@ -9,19 +9,31 @@
 
     <div class="services-grid">
       @for (card of cards; track card.id; let i = $index) {
-        <article
-          class="service-card"
-          scrollAnimate="scale"
-          [saDelay]="(i % 4) * 80"
-        >
-          <span class="card-num" aria-hidden="true">0{{ i + 1 }}</span>
-          <div class="card-icon" [innerHTML]="card.safeIcon"></div>
-          <h3 class="card-title">{{ lang.t()[card.titleKey] }}</h3>
-          <p class="card-desc">{{ lang.t()[card.descKey] }}</p>
+        <article class="service-card" scrollAnimate="scale" [saDelay]="(i % 4) * 80">
+          <span class="card-num" aria-hidden="true">{{ i + 1 < 10 ? '0' : '' }}{{ i + 1 }}</span>
+          <div class="card-icon" [innerHTML]="card.safeIcon" aria-hidden="true"></div>
+          <h3 class="card-title">{{ lang.t()['svc.' + card.id + '.title'] }}</h3>
+          <p class="card-desc">{{ lang.t()['svc.' + card.id + '.desc'] }}</p>
+
+          <ul class="card-list">
+            @for (b of card.bulletKeys; track b) {
+              <li>{{ lang.t()[b] }}</li>
+            }
+          </ul>
+
+          <button class="card-cta" (click)="contact.request(card.id)">
+            {{ lang.t()['services.cta'] }}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
           <div class="card-glow" aria-hidden="true"></div>
         </article>
       }
     </div>
+
+    <p class="services-note" scrollAnimate="up">{{ lang.t()['services.note'] }}</p>
 
   </div>
 </section>
