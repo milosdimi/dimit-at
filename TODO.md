@@ -1,6 +1,6 @@
 # TODO – Dimit Website
 
-Stand: 26.11.2026 · Phase 0, 1, 3 + 4 erledigt ✅ (Phase 2 Routing teilweise)
+Stand: 26.11.2026 · Phase 0, 1, 3, 4 + 5 (Technik) erledigt ✅ (Phase 2 Routing teilweise)
 Reihenfolge = Priorität. Fragen an Milos stehen in [OFFENE-PUNKTE.md](OFFENE-PUNKTE.md).
 
 Legende: 🔴 muss vor Go-Live · 🟠 wichtig · 🟢 nice to have
@@ -117,8 +117,8 @@ Aktuell ist alles **eine einzige Seite** und `app.routes.ts` ist leer. Für Prod
 
 ## Phase 5 – SEO & Sichtbarkeit
 
-- [ ] 🟠 **Eigene URLs pro Sprache** (`/en/…`, `/sr/…`) + `hreflang`-Tags – aktuell sieht Google nur Deutsch, EN/SR wechseln nur im Browser
-- [ ] 🔴 **Prerendering/SSG** (`ng add @angular/ssr`, Seiten statisch vorrendern) – sonst sieht Google beim ersten Laden nur `<app-root>`. Funktioniert weiter auf cPanel als statische Dateien
+- [x] 🟠 **Eigene URLs pro Sprache** (`/en/…`, `/sr/…`) + `hreflang`-Tags – aktuell sieht Google nur Deutsch, EN/SR wechseln nur im Browser
+- [x] 🔴 **Prerendering/SSG** (`ng add @angular/ssr`, Seiten statisch vorrendern) – sonst sieht Google beim ersten Laden nur `<app-root>`. Funktioniert weiter auf cPanel als statische Dateien
 - [x] 🔴 Pro Seite eigener Title + Description (Angular `Title`/`Meta` Service)
 - [x] 🟠 `og:image` (1200×630 Bild mit Logo), `og:url`, Twitter-Card, `canonical`
 - [x] 🟠 `robots.txt` + `sitemap.xml` (alte Seite hat beides als Vorlage)
@@ -127,6 +127,10 @@ Aktuell ist alles **eine einzige Seite** und `app.routes.ts` ist leer. Für Prod
 - [ ] 🟢 Google Business Profil verlinken / Bewertungen
 - [ ] 🟠 **Blog** (`/blog`, `/blog/:slug`) für SEO + GEO (z. B. „Website erstellen lassen Kufstein“, „E-Rechnung für Kleinunternehmer“). Artikel als Markdown/JSON im Projekt, vorgerendert
 - [ ] 🟢 GEO: klare FAQ-Texte + Strukturdaten, damit ChatGPT, Perplexity & Co. Dimit empfehlen können
+
+- [x] 🟢 `llms.txt` für KI-Crawler (GEO)
+- [ ] 🟠 **Google Search Console** einrichten (dimit.at bestätigen, `sitemap.xml` einreichen) + Bing Webmaster Tools
+- [ ] 🟢 Fakturio ↔ Dimit gegenseitig verlinken (siehe `C:\DEV\fakturio\OFFEN.md`)
 
 ## Phase 6 – Performance & Technik
 
@@ -151,8 +155,8 @@ Aktuell ist alles **eine einzige Seite** und `app.routes.ts` ist leer. Für Prod
 ## Phase 8 – Qualität, Doku, Deployment
 
 - [ ] 🟠 Test-Setup: `app.spec.ts` ist angepasst, aber **Vitest startet nicht** („failed to find the runner“) – auch mit dem alten Code → Vitest-/Angular-Konfiguration prüfen + paar einfache Tests (LanguageService, Kontaktformular-Validierung)
-- [ ] 🟠 `README.md` ist noch Angular-Standard → kurz beschreiben: Projekt, Start, Build, Deployment
-- [ ] 🟠 Deployment: Skyhosting → `npm run build` → Inhalt von `dist/dimit-at/browser/` per cPanel-Dateimanager nach `/dimit.at` hochladen (Anleitung in README)
+- [x] 🟠 `README.md` ist noch Angular-Standard → kurz beschreiben: Projekt, Start, Build, Deployment
+- [x] 🟠 Deployment: Skyhosting → `npm run build` → Inhalt von `dist/dimit-at/browser/` per cPanel-Dateimanager nach `/dimit.at` hochladen (Anleitung in README)
 - [x] 🟠 `.htaccess` in `public/` (SPA-Fallback, HTTPS- + www-Redirect, Caching, gzip)
 - [ ] 🟠 Lighthouse-Check (Ziel: alles ≥ 90) vor Go-Live
 - [ ] 🟢 Datenschutzfreundliche Statistik (z. B. Plausible / Umami) – nice to have

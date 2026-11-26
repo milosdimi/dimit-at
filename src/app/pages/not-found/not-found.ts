@@ -13,7 +13,7 @@ import { LanguageService } from '../../services/language.service';
         <span class="tag">404</span>
         <h1>{{ lang.t()['notfound.title'] }}</h1>
         <p class="intro">{{ lang.t()['notfound.text'] }}</p>
-        <a routerLink="/" class="back">← {{ lang.t()['legal.back'] }}</a>
+        <a [routerLink]="lang.link('/')" class="back">← {{ lang.t()['legal.back'] }}</a>
       </div>
     </section>
   `,

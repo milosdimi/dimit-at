@@ -1,45 +1,53 @@
 import { Routes } from '@angular/router';
+import { Lang } from './i18n/types';
 import { HomePage } from './pages/home/home';
 
 /**
- * title       → <title> der Seite
- * data.description → <meta name="description"> (siehe SeoService)
- * Neue Seite? Auch in public/sitemap.xml eintragen!
+ * Jede Seite gibt es in 3 Sprachen:
+ *   Deutsch  → /           /produkte/fakturio  …
+ *   Englisch → /en         /en/produkte/fakturio …
+ *   Serbisch → /sr         /sr/produkte/fakturio …
+ *
+ * data.lang → Sprache der Seite (setzt LanguageService)
+ * data.seo  → Schlüssel für Titel + Beschreibung (seo.<key>.title|desc in i18n/<sprache>.ts)
+ * data.legal → Rechtstext nur auf Deutsch: EN/SR-Version ist noindex + canonical auf DE
+ *
+ * Neue Seite? Hier eintragen + Texte + public/sitemap.xml
  */
-export const routes: Routes = [
+const pages = (lang: Lang): Routes => [
   {
     path: '',
+    pathMatch: 'full',
     component: HomePage,
-    title: 'Dimit – Fullstack Developer in Kufstein | Websites, Web-Apps & Software',
-    data: {
-      description: 'Dimit – Milos Dimitrijević, Fullstack Developer aus Kufstein (Tirol). Websites, Web-Apps, Software & Apps für Unternehmen und Privatpersonen – alles aus einer Hand. Entwickler der Rechnungssoftware Fakturio.',
-    },
+    data: { lang, seo: 'home' },
   },
   {
     path: 'produkte/fakturio',
     loadComponent: () => import('./pages/fakturio/fakturio').then(m => m.FakturioPage),
-    title: 'Fakturio – Rechnungsprogramm für Österreich, Deutschland & Serbien | Dimit',
-    data: {
-      description: 'Fakturio: einfache Rechnungs-App für Selbstständige und kleine Firmen. Angebote, Rechnungen, Mahnungen, E-Rechnung & QR-Code. Basic gratis, Premium 120 € pro Jahr. Server in der EU.',
-    },
+    data: { lang, seo: 'fakturio' },
   },
-  { path: 'produkte', redirectTo: '', pathMatch: 'full' },
+  { path: 'produkte', redirectTo: lang === 'de' ? '/' : `/${lang}`, pathMatch: 'full' },
   {
     path: 'impressum',
     loadComponent: () => import('./pages/legal/impressum').then(m => m.ImpressumPage),
-    title: 'Impressum | Dimit',
-    data: { description: 'Impressum von Dimit – Miloš Dimitrijević, Feldgasse 70/2, 6330 Kufstein, Österreich.' },
+    data: { lang, seo: 'impressum', legal: true },
   },
   {
     path: 'datenschutz',
     loadComponent: () => import('./pages/legal/datenschutz').then(m => m.DatenschutzPage),
-    title: 'Datenschutzerklärung | Dimit',
-    data: { description: 'Datenschutzerklärung von Dimit: welche Daten beim Besuch von dimit.at verarbeitet werden.' },
+    data: { lang, seo: 'datenschutz', legal: true },
   },
-  {
-    path: '**',
-    loadComponent: () => import('./pages/not-found/not-found').then(m => m.NotFoundPage),
-    title: 'Seite nicht gefunden | Dimit',
-    data: { noindex: true },
-  },
+];
+
+const notFound = (lang: Lang) => ({
+  path: '**',
+  loadComponent: () => import('./pages/not-found/not-found').then(m => m.NotFoundPage),
+  data: { lang, seo: 'notfound', noindex: true },
+});
+
+export const routes: Routes = [
+  { path: 'en', children: [...pages('en'), notFound('en')] },
+  { path: 'sr', children: [...pages('sr'), notFound('sr')] },
+  ...pages('de'),
+  notFound('de'),
 ];

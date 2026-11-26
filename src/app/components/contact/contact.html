@@ -168,7 +168,7 @@
             <label class="check">
               <input type="checkbox" formControlName="privacy" [class.error]="isInvalid(privacy)">
               <span>
-                {{ lang.t()['contact.form.privacy.before'] }}<a routerLink="/datenschutz">{{ lang.t()['contact.form.privacy.link'] }}</a>{{ lang.t()['contact.form.privacy.after'] }}
+                {{ lang.t()['contact.form.privacy.before'] }}<a [routerLink]="lang.link('/datenschutz')">{{ lang.t()['contact.form.privacy.link'] }}</a>{{ lang.t()['contact.form.privacy.after'] }}
               </span>
             </label>
             @if (isInvalid(privacy)) {

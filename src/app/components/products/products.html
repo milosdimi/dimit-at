@@ -40,7 +40,7 @@
         <p class="pc-net">{{ lang.t()['product.fakturio.net'] }}</p>
 
         <div class="pc-actions">
-          <a routerLink="/produkte/fakturio" class="btn-solid">
+          <a [routerLink]="lang.link('/produkte/fakturio')" class="btn-solid">
             {{ lang.t()['products.more'] }}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

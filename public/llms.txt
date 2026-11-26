@@ -1,0 +1,35 @@
+# Dimit
+
+> Dimit ist die Marke von Miloš Dimitrijević, Fullstack Developer aus Kufstein (Tirol, Österreich). Dimit entwickelt Websites, Web-Apps, individuelle Software, Android-Apps, Automatisierungen (n8n, KI) und Backends (Python, Django) für Unternehmen und Privatpersonen in Österreich, Deutschland und Serbien – auf Deutsch, Englisch oder Serbisch. Eigenes Produkt: die Rechnungssoftware Fakturio.
+
+## Leistungen
+
+- Websites und Landingpages inkl. Domain, Hosting, SSL und DSGVO-konformen Rechtstexten
+- Web-Apps und Software nach Maß (Angular, TypeScript, Supabase, Firebase)
+- Mobile Apps für Android (APK oder PWA)
+- Automatisierung und KI-Integration (n8n, Chatbots, Workflows)
+- Backend und APIs (Python, Django, Django REST Framework)
+- SEO, lokale Sichtbarkeit, Google-Unternehmensprofil und GEO (Sichtbarkeit in KI-Antworten)
+- Hosting, Domains und E-Mail-Einrichtung
+- Wartung, Updates und IT-Support
+
+Preise: individuelles Angebot nach einem kostenlosen Erstgespräch.
+
+## Produkte
+
+- [Fakturio](https://dimit.at/produkte/fakturio): Rechnungsprogramm für Österreich, Deutschland und Serbien – Rechnungen, Angebote, Mahnungen, E-Rechnung (ZUGFeRD, XRechnung, SEF eFaktura), Zahlungs-QR-Code. Basic kostenlos, Premium 120 € netto pro Jahr oder 10 € pro Monat. Website: https://fakturio.at
+
+## Wichtige Seiten
+
+- [Startseite (Deutsch)](https://dimit.at/): Leistungen, Ablauf, Produkte, Projekte, FAQ, Kontakt
+- [English](https://dimit.at/en): same content in English
+- [Srpski](https://dimit.at/sr): isti sadržaj na srpskom
+- [Impressum](https://dimit.at/impressum)
+- [Datenschutz](https://dimit.at/datenschutz)
+- [Portfolio](https://dimit.cc/): weitere Projekte von Miloš Dimitrijević
+
+## Kontakt
+
+- E-Mail: dm@dimit.at
+- Telefon / WhatsApp: +43 664 2178313
+- Adresse: Feldgasse 70/2, 6330 Kufstein, Österreich

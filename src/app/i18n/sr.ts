@@ -303,4 +303,16 @@ export const SR: Translations = {
   'legal.germanOnly': 'Pravne informacije su dostupne samo na nemačkom jeziku (austrijsko pravo).',
   'notfound.title':   'Stranica nije pronađena',
   'notfound.text':    'Ova stranica (više) ne postoji. Ono što tražiš verovatno ćeš naći na početnoj strani.',
+
+  // ── SEO ─────────────────────────────────────────────────────
+  'seo.home.title':        'Dimit – Fullstack developer | Izrada sajtova, web aplikacija i softvera',
+  'seo.home.desc':         'Miloš Dimitrijević (Dimit), fullstack developer iz Kufštajna (Austrija): izrada sajtova, web aplikacija, softvera po meri i aplikacija za firme i privatna lica.',
+  'seo.fakturio.title':    'Fakturio – program za fakturisanje za Srbiju, Austriju i Nemačku',
+  'seo.fakturio.desc':     'Fakturio: jednostavan program za fakturisanje za preduzetnike i mala preduzeća. Fakture, ponude, opomene, SEF eFaktura i IPS QR kod. Basic besplatno.',
+  'seo.impressum.title':   'Impresum | Dimit',
+  'seo.impressum.desc':    'Impresum kompanije Dimit – Miloš Dimitrijević, Kufštajn, Austrija (na nemačkom).',
+  'seo.datenschutz.title': 'Politika privatnosti | Dimit',
+  'seo.datenschutz.desc':  'Politika privatnosti kompanije Dimit (na nemačkom).',
+  'seo.notfound.title':    'Stranica nije pronađena | Dimit',
+  'seo.notfound.desc':     'Ova stranica ne postoji na dimit.at.',
 };

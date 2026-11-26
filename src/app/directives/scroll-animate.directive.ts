@@ -1,4 +1,5 @@
-import { Directive, ElementRef, Input, OnDestroy, OnInit } from '@angular/core';
+import { Directive, ElementRef, Input, OnDestroy, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 
 export type ScrollDirection = 'up' | 'left' | 'right' | 'scale';
 
@@ -14,7 +15,12 @@ export class ScrollAnimateDirective implements OnInit, OnDestroy {
 
   constructor(private el: ElementRef<HTMLElement>) {}
 
+  private isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+
   ngOnInit(): void {
+    // Beim Vorrendern: nichts verstecken – Google & Co. sollen alles sehen
+    if (!this.isBrowser || typeof IntersectionObserver === 'undefined') return;
+
     const host = this.el.nativeElement;
     const classMap: Record<ScrollDirection, string> = {
       up:    'sa-up',

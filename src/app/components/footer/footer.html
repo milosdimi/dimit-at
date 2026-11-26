@@ -5,7 +5,7 @@
 
         <!-- Brand column -->
         <div class="footer-brand">
-          <a class="footer-logo" href="/" (click)="$event.preventDefault(); scroll.to('hero')" [attr.aria-label]="lang.t()['footer.aria.top']">
+          <a class="footer-logo" [href]="lang.link('/')" (click)="$event.preventDefault(); scroll.to('hero')" [attr.aria-label]="lang.t()['footer.aria.top']">
             <img src="assets/logo/kit/logo-horizontal/dimit-logo-fuer-dunkle-hintergruende.svg"
                  alt="Dimit – Does it" width="104" height="35" loading="lazy">
           </a>
@@ -46,12 +46,12 @@
         <div class="footer-col">
           <h4>{{ lang.t()['footer.links'] }}</h4>
           <ul>
-            <li><a href="/#about"    (click)="$event.preventDefault(); scroll.to('about')">{{ lang.t()['nav.about'] }}</a></li>
-            <li><a href="/#services" (click)="$event.preventDefault(); scroll.to('services')">{{ lang.t()['nav.services'] }}</a></li>
-            <li><a href="/#products" (click)="$event.preventDefault(); scroll.to('products')">{{ lang.t()['nav.products'] }}</a></li>
-            <li><a routerLink="/produkte/fakturio">Fakturio</a></li>
-            <li><a href="/#projects" (click)="$event.preventDefault(); scroll.to('projects')">{{ lang.t()['nav.projects'] }}</a></li>
-            <li><a href="/#contact"  (click)="$event.preventDefault(); scroll.to('contact')">{{ lang.t()['nav.contact'] }}</a></li>
+            <li><a [href]="lang.link('/') + '#about'"    (click)="$event.preventDefault(); scroll.to('about')">{{ lang.t()['nav.about'] }}</a></li>
+            <li><a [href]="lang.link('/') + '#services'" (click)="$event.preventDefault(); scroll.to('services')">{{ lang.t()['nav.services'] }}</a></li>
+            <li><a [href]="lang.link('/') + '#products'" (click)="$event.preventDefault(); scroll.to('products')">{{ lang.t()['nav.products'] }}</a></li>
+            <li><a [routerLink]="lang.link('/produkte/fakturio')">Fakturio</a></li>
+            <li><a [href]="lang.link('/') + '#projects'" (click)="$event.preventDefault(); scroll.to('projects')">{{ lang.t()['nav.projects'] }}</a></li>
+            <li><a [href]="lang.link('/') + '#contact'"  (click)="$event.preventDefault(); scroll.to('contact')">{{ lang.t()['nav.contact'] }}</a></li>
           </ul>
         </div>
 
@@ -59,8 +59,8 @@
         <div class="footer-col">
           <h4>{{ lang.t()['footer.legal'] }}</h4>
           <ul>
-            <li><a routerLink="/impressum">{{ lang.t()['footer.imprint'] }}</a></li>
-            <li><a routerLink="/datenschutz">{{ lang.t()['footer.privacy'] }}</a></li>
+            <li><a [routerLink]="lang.link('/impressum')">{{ lang.t()['footer.imprint'] }}</a></li>
+            <li><a [routerLink]="lang.link('/datenschutz')">{{ lang.t()['footer.privacy'] }}</a></li>
             <li><a href="https://dimit.cc/" target="_blank" rel="noopener">{{ lang.t()['footer.portfolio'] }} ↗</a></li>
           </ul>
         </div>

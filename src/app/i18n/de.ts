@@ -303,4 +303,16 @@ export const DE: Translations = {
   'legal.germanOnly': 'Rechtliche Informationen werden nur auf Deutsch bereitgestellt.',
   'notfound.title':   'Seite nicht gefunden',
   'notfound.text':    'Diese Seite gibt es nicht (mehr). Vielleicht findest du auf der Startseite, was du suchst.',
+
+  // ── SEO: Titel + Beschreibung pro Seite (max. ~60 / ~155 Zeichen) ──
+  'seo.home.title':        'Dimit – Fullstack Developer in Kufstein | Websites, Web-Apps & Software',
+  'seo.home.desc':         'Milos Dimitrijević (Dimit), Fullstack Developer aus Kufstein in Tirol: Websites, Web-Apps, Software & Apps für Unternehmen und Privatpersonen – alles aus einer Hand.',
+  'seo.fakturio.title':    'Fakturio – Rechnungsprogramm für Österreich, Deutschland & Serbien',
+  'seo.fakturio.desc':     'Fakturio: einfache Rechnungs-App für Selbstständige und kleine Firmen. Rechnungen, Angebote, Mahnungen, E-Rechnung & QR-Code. Basic gratis, Premium 120 € pro Jahr.',
+  'seo.impressum.title':   'Impressum | Dimit',
+  'seo.impressum.desc':    'Impressum von Dimit – Miloš Dimitrijević, Feldgasse 70/2, 6330 Kufstein, Österreich.',
+  'seo.datenschutz.title': 'Datenschutzerklärung | Dimit',
+  'seo.datenschutz.desc':  'Datenschutzerklärung von Dimit: welche Daten beim Besuch von dimit.at verarbeitet werden.',
+  'seo.notfound.title':    'Seite nicht gefunden | Dimit',
+  'seo.notfound.desc':     'Diese Seite gibt es auf dimit.at nicht.',
 };

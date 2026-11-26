@@ -14,7 +14,7 @@ import { LanguageService } from '../../services/language.service';
   template: `
     <section class="legal">
       <div class="container legal-inner">
-        <a routerLink="/" class="back">← {{ lang.t()['legal.back'] }}</a>
+        <a [routerLink]="lang.link('/')" class="back">← {{ lang.t()['legal.back'] }}</a>
         <span class="tag">{{ lang.t()['footer.legal'] }}</span>
         <h1>Datenschutzerklärung</h1>
         <p class="intro">

@@ -2,7 +2,7 @@
   <div class="nb-container">
 
     <!-- Logo -->
-    <a class="logo" href="/" (click)="$event.preventDefault(); scrollTo('hero')" [attr.aria-label]="lang.t()['nav.aria.home']">
+    <a class="logo" [href]="lang.link('/')" (click)="$event.preventDefault(); scrollTo('hero')" [attr.aria-label]="lang.t()['nav.aria.home']">
       <img src="assets/logo/kit/logo-horizontal/dimit-logo-fuer-dunkle-hintergruende.svg"
            alt="Dimit – Does it" width="104" height="35">
     </a>

@@ -3,11 +3,12 @@ import {
   ElementRef,
   HostListener,
   OnInit,
+  PLATFORM_ID,
   ViewChild,
   inject,
 } from '@angular/core';
 import { RouterOutlet }     from '@angular/router';
-import { ViewportScroller } from '@angular/common';
+import { ViewportScroller, isPlatformBrowser } from '@angular/common';
 import { NavbarComponent }  from './components/navbar/navbar';
 import { FooterComponent }  from './components/footer/footer';
 import { SeoService }       from './services/seo.service';
@@ -23,7 +24,8 @@ export class App implements OnInit {
   @ViewChild('cursorDot',  { static: true }) cursorDot!:  ElementRef<HTMLElement>;
   @ViewChild('cursorRing', { static: true }) cursorRing!: ElementRef<HTMLElement>;
 
-  private isMobile = false;
+  private isMobile = true;   // bis zum Browser-Check: kein Custom-Cursor
+  private isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   constructor() {
     inject(SeoService).init();
@@ -32,7 +34,9 @@ export class App implements OnInit {
   }
 
   ngOnInit(): void {
-    this.isMobile = window.matchMedia('(max-width: 768px)').matches;
+    if (!this.isBrowser) return;   // beim Vorrendern gibt es kein window
+    // Custom-Cursor nur mit echter Maus (nicht Touch) und breitem Bildschirm
+    this.isMobile = !window.matchMedia('(pointer: fine) and (min-width: 769px)').matches;
   }
 
   @HostListener('document:mousemove', ['$event'])

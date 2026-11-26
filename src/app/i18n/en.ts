@@ -303,4 +303,16 @@ export const EN: Translations = {
   'legal.germanOnly': 'Legal information is provided in German only (Austrian law).',
   'notfound.title':   'Page not found',
   'notfound.text':    "This page doesn't exist (anymore). You'll probably find what you're looking for on the home page.",
+
+  // ── SEO ─────────────────────────────────────────────────────
+  'seo.home.title':        'Dimit – Fullstack Developer in Kufstein, Austria | Websites & Apps',
+  'seo.home.desc':         'Milos Dimitrijević (Dimit), fullstack developer from Kufstein, Austria: websites, web apps, custom software & apps for businesses and individuals – all from one hand.',
+  'seo.fakturio.title':    'Fakturio – Invoicing Software for Austria, Germany & Serbia',
+  'seo.fakturio.desc':     'Fakturio: simple invoicing app for freelancers and small businesses. Invoices, quotes, reminders, e-invoicing & QR codes. Basic free, Premium €120 per year.',
+  'seo.impressum.title':   'Legal Notice | Dimit',
+  'seo.impressum.desc':    'Legal notice of Dimit – Miloš Dimitrijević, Kufstein, Austria (in German).',
+  'seo.datenschutz.title': 'Privacy Policy | Dimit',
+  'seo.datenschutz.desc':  'Privacy policy of Dimit (in German).',
+  'seo.notfound.title':    'Page not found | Dimit',
+  'seo.notfound.desc':     'This page does not exist on dimit.at.',
 };

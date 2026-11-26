@@ -1,15 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<!--
+  Sitemap für dimit.at – jede Seite in DE / EN / SR, mit hreflang-Verweisen.
+  Neue Seite? Einen <url>-Block pro Sprache ergänzen (alle mit denselben xhtml:link-Zeilen).
+  Impressum/Datenschutz nur auf Deutsch (die EN/SR-Kopien sind noindex).
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- Startseite -->
   <url>
     <loc>https://dimit.at/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dimit.at/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dimit.at/en"/>
+    <xhtml:link rel="alternate" hreflang="sr-Latn" href="https://dimit.at/sr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dimit.at/"/>
   </url>
+  <url>
+    <loc>https://dimit.at/en</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dimit.at/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dimit.at/en"/>
+    <xhtml:link rel="alternate" hreflang="sr-Latn" href="https://dimit.at/sr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dimit.at/"/>
+  </url>
+  <url>
+    <loc>https://dimit.at/sr</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dimit.at/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dimit.at/en"/>
+    <xhtml:link rel="alternate" hreflang="sr-Latn" href="https://dimit.at/sr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dimit.at/"/>
+  </url>
+
+  <!-- Fakturio -->
   <url>
     <loc>https://dimit.at/produkte/fakturio</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dimit.at/produkte/fakturio"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dimit.at/en/produkte/fakturio"/>
+    <xhtml:link rel="alternate" hreflang="sr-Latn" href="https://dimit.at/sr/produkte/fakturio"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dimit.at/produkte/fakturio"/>
   </url>
+  <url>
+    <loc>https://dimit.at/en/produkte/fakturio</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dimit.at/produkte/fakturio"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dimit.at/en/produkte/fakturio"/>
+    <xhtml:link rel="alternate" hreflang="sr-Latn" href="https://dimit.at/sr/produkte/fakturio"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dimit.at/produkte/fakturio"/>
+  </url>
+  <url>
+    <loc>https://dimit.at/sr/produkte/fakturio</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dimit.at/produkte/fakturio"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dimit.at/en/produkte/fakturio"/>
+    <xhtml:link rel="alternate" hreflang="sr-Latn" href="https://dimit.at/sr/produkte/fakturio"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dimit.at/produkte/fakturio"/>
+  </url>
+
+  <!-- Rechtliches (nur Deutsch) -->
   <url>
     <loc>https://dimit.at/impressum</loc>
     <changefreq>yearly</changefreq>

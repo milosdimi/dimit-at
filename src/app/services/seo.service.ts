@@ -3,12 +3,15 @@ import { DOCUMENT } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRouteSnapshot, NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
+import { LANGUAGES, LanguageService } from './language.service';
 
 const BASE_URL = 'https://dimit.at';
 
 /**
- * Setzt bei jedem Seitenwechsel Description, Canonical und Open-Graph-Tags
- * aus den Routen-Daten (app.routes.ts → data.description).
+ * Setzt bei jedem Seitenwechsel (auch beim Vorrendern!):
+ *  - <title> + description in der Sprache der Seite (seo.<key>.title|desc)
+ *  - canonical + hreflang-Verweise auf die anderen Sprachversionen
+ *  - Open-Graph-Tags (og:title, og:description, og:url, og:locale)
  */
 @Injectable({ providedIn: 'root' })
 export class SeoService {
@@ -16,6 +19,7 @@ export class SeoService {
   private meta   = inject(Meta);
   private title  = inject(Title);
   private doc    = inject(DOCUMENT);
+  private lang   = inject(LanguageService);
 
   init(): void {
     this.router.events
@@ -27,25 +31,58 @@ export class SeoService {
     let route: ActivatedRouteSnapshot = this.router.routerState.snapshot.root;
     while (route.firstChild) route = route.firstChild;
 
-    const description: string | undefined = route.data['description'];
-    const noindex: boolean = !!route.data['noindex'];
-    const path = this.router.url.split(/[?#]/)[0];
-    const url  = BASE_URL + (path === '/' ? '/' : path);
+    const t       = this.lang.t();
+    const key     = route.data['seo'] as string | undefined;
+    const legal   = !!route.data['legal'];
+    const noindex = !!route.data['noindex'];
+    const current = this.lang.lang();
+    const path    = LanguageService.stripPrefix(this.router.url);   // Pfad ohne /en, /sr
 
-    if (description) {
-      this.meta.updateTag({ name: 'description', content: description });
-      this.meta.updateTag({ property: 'og:description', content: description });
-    }
-    this.meta.updateTag({ property: 'og:title', content: this.title.getTitle() });
-    this.meta.updateTag({ property: 'og:url', content: url });
-    this.meta.updateTag({ name: 'robots', content: noindex ? 'noindex, follow' : 'index, follow' });
+    const title = key ? t[`seo.${key}.title`] : undefined;
+    const desc  = key ? t[`seo.${key}.desc`]  : undefined;
+    const url   = (lang: string) => BASE_URL + this.lang.link(path, lang as never);
 
-    let canonical = this.doc.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = this.doc.createElement('link');
-      canonical.rel = 'canonical';
-      this.doc.head.appendChild(canonical);
+    if (title) {
+      this.title.setTitle(title);
+      this.meta.updateTag({ property: 'og:title', content: title });
     }
-    canonical.href = url;
+    if (desc) {
+      this.meta.updateTag({ name: 'description', content: desc });
+      this.meta.updateTag({ property: 'og:description', content: desc });
+    }
+
+    // Rechtstexte gibt es nur auf Deutsch → EN/SR-Kopien nicht indexieren, canonical auf DE
+    const hideCopy = noindex || (legal && current !== 'de');
+    this.meta.updateTag({ name: 'robots', content: hideCopy ? 'noindex, follow' : 'index, follow' });
+
+    const canonical = legal ? url('de') : url(current);
+    this.setLink('canonical', canonical);
+    this.meta.updateTag({ property: 'og:url', content: canonical });
+    this.meta.updateTag({ property: 'og:locale', content: LANGUAGES.find(l => l.code === current)?.og ?? 'de_AT' });
+
+    // hreflang: welche Sprachversionen es von dieser Seite gibt
+    this.doc.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach(el => el.remove());
+    if (!noindex && !legal) {
+      for (const l of LANGUAGES) this.addAlternate(l.html, url(l.code));
+      this.addAlternate('x-default', url('de'));
+    }
+  }
+
+  private setLink(rel: string, href: string): void {
+    let el = this.doc.head.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`);
+    if (!el) {
+      el = this.doc.createElement('link');
+      el.setAttribute('rel', rel);
+      this.doc.head.appendChild(el);
+    }
+    el.setAttribute('href', href);
+  }
+
+  private addAlternate(hreflang: string, href: string): void {
+    const el = this.doc.createElement('link');
+    el.setAttribute('rel', 'alternate');
+    el.setAttribute('hreflang', hreflang);
+    el.setAttribute('href', href);
+    this.doc.head.appendChild(el);
   }
 }

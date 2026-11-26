@@ -2,7 +2,7 @@
 <section class="fk-hero">
   <div class="container fk-hero-inner">
     <div class="fk-hero-text">
-      <a routerLink="/" fragment="products" class="back">← {{ lang.t()['legal.back'] }}</a>
+      <a [routerLink]="lang.link('/')" fragment="products" class="back">← {{ lang.t()['legal.back'] }}</a>
 
       <div class="fk-brand">
         <img src="assets/products/fakturio/fakturio-mark.svg" alt="" width="52" height="52">

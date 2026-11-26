@@ -1,59 +1,62 @@
-# DimitAt
+# Dimit – dimit.at
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.7.
+Business-Website von Miloš Dimitrijević (Dimit), Fullstack Developer aus Kufstein.
+Angular 21 (Standalone Components, Signals), vorgerendert als statische Seiten, 3 Sprachen (DE/EN/SR).
 
-## Development server
-
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Entwickeln
 
 ```bash
-ng generate component component-name
+npm install
+npm start          # http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Hinweis: Das Kontaktformular (`public/contact.php`) funktioniert lokal nicht, weil kein PHP läuft.
+Lokal erscheint deshalb nach dem Absenden die Fehlermeldung – das ist normal.
+
+## Bauen
 
 ```bash
-ng generate --help
+npm run build
 ```
 
-## Building
+Ergebnis: `dist/dimit-at/browser/` – jede Seite als fertiges HTML (gut für Google & KI-Suchen):
 
-To build the project run:
-
-```bash
-ng build
+```
+index.html                     → /
+en/index.html                  → /en
+sr/index.html                  → /sr
+produkte/fakturio/index.html   → /produkte/fakturio  (+ en/…, sr/…)
+impressum/, datenschutz/       → Rechtliches (+ en/…, sr/…)
+index.csr.html                 → Fallback für unbekannte Adressen (404)
+.htaccess, contact.php, robots.txt, sitemap.xml, llms.txt, Favicons
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Hochladen (Skyhosting / cPanel)
 
-## Running unit tests
+1. `npm run build`
+2. cPanel → Dateimanager → Ordner `/dimit.at`
+3. **Alte Dateien löschen** (außer Ordnern, die nicht von der Website stammen, z. B. `.well-known`)
+4. **Gesamten Inhalt** von `dist/dimit-at/browser/` hochladen – **inklusive aller Unterordner**
+   (`en`, `sr`, `produkte`, `impressum`, `datenschutz`, `assets`, `media`)
+   Tipp: lokal als ZIP packen, hochladen und im Dateimanager „Extract“.
+5. Prüfen, dass `.htaccess` mit oben ist (Dateimanager → Einstellungen → „Versteckte Dateien anzeigen“)
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Inhalte pflegen
 
-```bash
-ng test
-```
+| Was | Wo |
+|---|---|
+| Texte (alle Sprachen) | `src/app/i18n/de.ts`, `en.ts`, `sr.ts` – Schlüssel müssen in allen 3 gleich sein |
+| Leistungen | `src/app/models/service.model.ts` (+ Texte `svc.<id>.*`, Icon in `services.ts`) |
+| Projekte | `src/app/models/project.model.ts` – Platzhalter ersetzen (Beispiel steht in der Datei) |
+| Kundenstimmen | `src/app/models/testimonial.model.ts` – Sektion erscheint automatisch |
+| Neue Seite | `src/app/app.routes.ts` + SEO-Texte `seo.<key>.*` + `public/sitemap.xml` |
+| Farben | `src/styles/_variables.scss` |
+| Kontaktformular (Empfänger, Themen) | `public/contact.php` |
 
-## Running end-to-end tests
+## Technik
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **Sprachen**: Sprache steckt in der URL (`/`, `/en`, `/sr`), Wahl wird im Browser gespeichert,
+  beim ersten Besuch der Startseite wird die Browsersprache erkannt.
+- **SEO**: Titel, Beschreibung, Canonical und hreflang pro Seite und Sprache (`SeoService`),
+  strukturierte Daten (JSON-LD) in `src/index.html`, `sitemap.xml` mit Sprachverweisen.
+- **Prerendering**: `outputMode: "static"` in `angular.json` – kein Node-Server nötig.
