@@ -227,13 +227,13 @@ export const DE: Translations = {
   // ── Projekte ────────────────────────────────────────────────
   'projects.tag':       'Meine Arbeit',
   'projects.title':     'Projekte',
-  'projects.subtitle':  'Ausgewählte Projekte für Kunden – von der Idee bis zur Umsetzung.',
+  'projects.subtitle': 'Ausgewählte Projekte – von Web-Apps mit KI bis zur Kunden-Website.',
   'projects.live':      'Live ansehen',
-  'projects.github':    'GitHub',
+  'projects.github': 'Code',
   'projects.aria.live': 'Live-Version öffnen',
   'projects.soon.title':'Projekt folgt',
   'projects.soon.text': 'Hier stelle ich bald ein weiteres Kundenprojekt vor.',
-  'projects.portfolio': 'Noch mehr Projekte findest du in meinem Portfolio auf',
+  'projects.portfolio': 'Den Code zu allen Projekten – und noch mehr – findest du auf',
   'projects.cat.client':  'Kundenprojekt',
   'projects.cat.product': 'Eigenes Produkt',
   'projects.cat.own':     'Eigenes Projekt',
@@ -340,4 +340,12 @@ export const DE: Translations = {
   'blog.cta.fakturio.text': 'Fakturio erstellt ZUGFeRD und XRechnung, setzt den Kleinunternehmer-Hinweis automatisch und läuft im Browser. Basic ist kostenlos.',
   'seo.blog.title':        'Blog – Tipps zu Websites, Software & Rechnungen | Dimit',
   'seo.blog.desc':         'Praktische Tipps für Selbstständige und kleine Firmen in Österreich: Website erstellen lassen, E-Rechnung, Software und mehr.',
+
+  // ── Projekte: Beschreibungen ───────────────────────────────
+  'proj.dabubble.desc': 'Team-Messenger nach dem Vorbild von Slack: Channels, Direktnachrichten und Threads in Echtzeit – mit Gäste-Login zum Ausprobieren.',
+  'proj.join.desc': 'Kanban-Tool für Projektmanagement mit KI-Ticketeingang: Anfragen per E-Mail werden über n8n und Claude automatisch zu Tickets.',
+  'proj.code-a-cuisine.desc': 'KI-Rezeptgenerator: Zutaten eingeben und drei passende Rezepte bekommen – Angular, n8n und Claude im Zusammenspiel.',
+  'proj.pollapp.desc': 'Umfrage-App mit Live-Ergebnissen in Echtzeit, Umfrage-Editor, Kategorien und Teilen per Link.',
+  'proj.carclean.desc': 'Website für eine Fahrzeugaufbereitung: Leistungen von Innenreinigung bis Versiegelung, Vorher-nachher-Galerie und lokale SEO.',
+  'proj.el-pollo-loco.desc': 'Jump-&-Run-Spiel im Browser – objektorientiertes JavaScript mit Canvas, Kollisionen und Endgegner.',
 };

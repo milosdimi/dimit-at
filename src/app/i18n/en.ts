@@ -227,13 +227,13 @@ export const EN: Translations = {
   // ── Projects ────────────────────────────────────────────────
   'projects.tag':       'My Work',
   'projects.title':     'Projects',
-  'projects.subtitle':  'Selected client projects – from idea to execution.',
+  'projects.subtitle': 'Selected projects – from AI-powered web apps to client websites.',
   'projects.live':      'View live',
-  'projects.github':    'GitHub',
+  'projects.github': 'Code',
   'projects.aria.live': 'Open live version',
   'projects.soon.title':'Coming soon',
   'projects.soon.text': "I'll soon present another client project here.",
-  'projects.portfolio': 'You can find even more projects in my portfolio at',
+  'projects.portfolio': 'You can find the code for all projects – and more – on',
   'projects.cat.client':  'Client project',
   'projects.cat.product': 'Own product',
   'projects.cat.own':     'Own project',
@@ -340,4 +340,12 @@ export const EN: Translations = {
   'blog.cta.fakturio.text': 'Fakturio creates ZUGFeRD and XRechnung, adds the small-business note automatically and runs in your browser. Basic is free.',
   'seo.blog.title':        'Blog | Dimit',
   'seo.blog.desc':         'Practical tips for freelancers and small businesses in Austria (in German).',
+
+  // ── Projekte: Beschreibungen ───────────────────────────────
+  'proj.dabubble.desc': 'Team messenger inspired by Slack: channels, direct messages and threads in real time – with guest login to try it out.',
+  'proj.join.desc': 'Kanban project management tool with AI ticket intake: email requests become tickets automatically via n8n and Claude.',
+  'proj.code-a-cuisine.desc': 'AI recipe generator: enter your ingredients and get three matching recipes – Angular, n8n and Claude working together.',
+  'proj.pollapp.desc': 'Polling app with real-time live results, survey builder, categories and sharing via link.',
+  'proj.carclean.desc': 'Website for a car detailing business: services from interior cleaning to ceramic coating, before/after gallery and local SEO.',
+  'proj.el-pollo-loco.desc': 'Jump & run browser game – object-oriented JavaScript with canvas, collision detection and a final boss.',
 };

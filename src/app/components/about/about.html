@@ -57,18 +57,15 @@
 
           <div class="tech-grid">
             @for (t of tech; track t.name; let i = $index) {
-
-              @if (t.icon) {
-                <div class="tech-tile" [style.animation-delay]="(i * 40) + 'ms'">
-                  <div class="tile-icon">
-                    <img [src]="t.icon" [alt]="t.name" width="32" height="32">
-                  </div>
-                  <span class="tile-label">{{ t.name }}</span>
-                </div>
-              } @else {
-                <span class="tech-chip" [style.animation-delay]="(i * 40) + 'ms'">{{ t.name }}</span>
-              }
-
+              <div class="tech-tile" [style.--c]="t.color" [style.--i]="i">
+                <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"
+                     [attr.fill]="t.path ? 'currentColor' : 'none'"
+                     [attr.stroke]="t.stroke ? 'currentColor' : null"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path [attr.d]="t.path ?? t.stroke" />
+                </svg>
+                <span class="tile-label">{{ t.name }}</span>
+              </div>
             }
           </div>
         </div>

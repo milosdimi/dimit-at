@@ -145,79 +145,111 @@
   margin-bottom: 18px;
 }
 
+.tech-section { container-type: inline-size; }
+
+// Spaltenzahl nach verfügbarer Breite (9 / 6 / 3) – unvollständige letzte Reihe wird zentriert
 .tech-grid {
+  --cols: 3;
+  --gap: 10px;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
+  justify-content: center;
+  gap: var(--gap);
+
+  @container (min-width: 460px) { --cols: 6; }
+  @container (min-width: 780px) { --cols: 9; }
+
+  .tech-tile { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); }
 }
 
-// ── Icon-Kachel (mit SVG) ─────────────────────────────────────
+// ── Kachel: alle gleich groß ──────────────────────────────────
 .tech-tile {
+  --c: var(--accent);               // Markenfarbe (pro Kachel aus tech.model.ts)
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
-  padding: 14px 12px 10px;
+  justify-content: center;
+  gap: 9px;
+  height: 92px;
+  padding: 10px 6px;
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   border-radius: var(--r-md);
+  color: rgba(226, 232, 240, 0.82);
   cursor: default;
-  animation: badgeIn 0.5s var(--ease-spring) both;
-  transition: border-color var(--t-fast), background var(--t-fast), transform var(--t-fast) var(--ease-spring), box-shadow var(--t-fast);
-  min-width: 64px;
+  overflow: hidden;
+  transition:
+    transform var(--t-normal) var(--ease-spring),
+    border-color var(--t-normal),
+    box-shadow var(--t-normal),
+    color var(--t-normal);
+
+  // Farbwelle: alle paar Sekunden leuchtet jedes Icon nacheinander kurz in seiner Markenfarbe
+  animation: techWave 8s ease-in-out infinite;
+  animation-delay: calc(2.5s + var(--i) * 0.14s);
+
+  // weicher Farbschein von unten
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 120%, color-mix(in srgb, var(--c) 35%, transparent), transparent 65%);
+    opacity: 0;
+    transition: opacity var(--t-normal);
+  }
 
   &:hover {
-    border-color: rgba(var(--accent-rgb), 0.4);
-    background: var(--glass-bg-hover);
-    transform: translateY(-4px);
-    box-shadow: var(--glow-sm);
+    animation: none;
+    color: var(--c);
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--c) 60%, transparent);
+    box-shadow: 0 12px 30px -10px color-mix(in srgb, var(--c) 70%, transparent);
+
+    &::before { opacity: 1; }
+    .tile-icon { transform: scale(1.15) rotate(-6deg); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--c) 70%, transparent)); }
+    .tile-label { color: var(--text); }
   }
 }
 
 .tile-icon {
-  width: 32px; height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    // Alle weißen SVG-Icons passen gut auf dunklem Hintergrund
-    // Für farbige Icons keinen Filter nötig
-  }
+  position: relative;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  transition: transform var(--t-normal) var(--ease-spring), filter var(--t-normal);
 }
 
 .tile-label {
+  position: relative;
   font-size: 0.7rem;
-  font-weight: 500;
-  color: var(--muted);
-  letter-spacing: 0.03em;
-  text-align: center;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-// ── Fallback Text-Chip (ohne Icon) ───────────────────────────
-.tech-chip {
-  padding: 7px 14px;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--r-full);
-  font-size: 0.82rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--muted);
   letter-spacing: 0.02em;
-  animation: badgeIn 0.5s var(--ease-spring) both;
-  transition: color var(--t-fast), border-color var(--t-fast), background var(--t-fast), box-shadow var(--t-fast);
-  cursor: default;
+  text-align: center;
+  line-height: 1.2;
+  transition: color var(--t-normal);
+}
 
-  &:hover {
-    color: var(--accent);
-    border-color: rgba(var(--accent-rgb), 0.4);
-    background: var(--accent-10);
-    box-shadow: var(--glow-sm);
+// Beim Hineinscrollen: Kacheln springen nacheinander ein
+// (nur im Browser – die Klassen setzt die scrollAnimate-Directive, vorgerendert bleibt alles sichtbar)
+.tech-section.sa-up {
+  .tech-tile { opacity: 0; transform: translateY(14px) scale(0.85); }
+  &.sa-visible .tech-tile {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.45s var(--ease-out),
+      transform 0.55s var(--ease-spring),
+      border-color var(--t-normal), box-shadow var(--t-normal), color var(--t-normal);
+    transition-delay: calc(0.25s + var(--i) * 0.045s), calc(0.25s + var(--i) * 0.045s), 0s, 0s, 0s;
+
+    &:hover { transform: translateY(-6px); transition-delay: 0s; }
   }
+}
+
+@keyframes techWave {
+  0%, 9%, 100% { color: rgba(226, 232, 240, 0.82); border-color: var(--glass-border); box-shadow: none; }
+  3%           { color: var(--c); border-color: color-mix(in srgb, var(--c) 55%, transparent);
+                 box-shadow: 0 0 18px -4px color-mix(in srgb, var(--c) 70%, transparent); }
 }

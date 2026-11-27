@@ -227,13 +227,13 @@ export const SR: Translations = {
   // ── Projekti ────────────────────────────────────────────────
   'projects.tag':       'Moj rad',
   'projects.title':     'Projekti',
-  'projects.subtitle':  'Izabrani projekti za klijente – od ideje do realizacije.',
+  'projects.subtitle': 'Izabrani projekti – od web aplikacija sa AI do sajtova za klijente.',
   'projects.live':      'Pogledaj uživo',
-  'projects.github':    'GitHub',
+  'projects.github': 'Kod',
   'projects.aria.live': 'Otvori verziju uživo',
   'projects.soon.title':'Projekat uskoro',
   'projects.soon.text': 'Ovde ću uskoro predstaviti još jedan projekat za klijenta.',
-  'projects.portfolio': 'Još više projekata pronaći ćeš u mom portfoliju na',
+  'projects.portfolio': 'Kod svih projekata – i još mnogo toga – pronaći ćeš na',
   'projects.cat.client':  'Projekat za klijenta',
   'projects.cat.product': 'Sopstveni proizvod',
   'projects.cat.own':     'Sopstveni projekat',
@@ -340,4 +340,12 @@ export const SR: Translations = {
   'blog.cta.fakturio.text': 'Fakturio pravi ZUGFeRD i XRechnung, automatski dodaje napomenu za male preduzetnike i radi u pregledaču. Basic je besplatan.',
   'seo.blog.title':        'Blog | Dimit',
   'seo.blog.desc':         'Praktični saveti za preduzetnike i mala preduzeća u Austriji (na nemačkom).',
+
+  // ── Projekte: Beschreibungen ───────────────────────────────
+  'proj.dabubble.desc': 'Timski mesindžer po uzoru na Slack: kanali, direktne poruke i niti u realnom vremenu – sa gostujućom prijavom za probu.',
+  'proj.join.desc': 'Kanban alat za upravljanje projektima sa AI prijemom tiketa: upiti putem e-maila automatski postaju tiketi preko n8n i Claude-a.',
+  'proj.code-a-cuisine.desc': 'AI generator recepata: uneseš namirnice i dobiješ tri odgovarajuća recepta – Angular, n8n i Claude zajedno.',
+  'proj.pollapp.desc': 'Aplikacija za ankete sa rezultatima uživo, uređivačem anketa, kategorijama i deljenjem putem linka.',
+  'proj.carclean.desc': 'Sajt za detaljno čišćenje vozila: usluge od unutrašnjeg čišćenja do zaštite laka, galerija pre i posle i lokalni SEO.',
+  'proj.el-pollo-loco.desc': 'Jump & run igra u pregledaču – objektno orijentisan JavaScript sa canvas-om, detekcijom sudara i glavnim neprijateljem.',
 };
