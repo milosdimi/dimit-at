@@ -132,7 +132,8 @@ Aktuell ist alles **eine einzige Seite** und `app.routes.ts` ist leer. Für Prod
 - [ ] 🟢 GEO: klare FAQ-Texte + Strukturdaten, damit ChatGPT, Perplexity & Co. Dimit empfehlen können
 
 - [x] 🟢 `llms.txt` für KI-Crawler (GEO)
-- [ ] 🟠 **Google Search Console** einrichten (dimit.at bestätigen, `sitemap.xml` einreichen) + Bing Webmaster Tools
+- [x] 🟠 **Google Search Console** eingerichtet – Property + Sitemap ohne Fehler verarbeitet ✅ (Anleitung: [docs/search-console.md](docs/search-console.md))
+- [x] 🟠 **Bing Webmaster Tools** eingerichtet ✅ (wichtig für ChatGPT-Suche / Copilot)
 - [ ] 🟢 Fakturio ↔ Dimit gegenseitig verlinken (siehe `C:\DEV\fakturio\OFFEN.md`)
 
 ## Phase 6 – Performance & Technik
