@@ -1,0 +1,117 @@
+@if (post(); as p) {
+  <article class="blog-page post">
+    <div class="container post-container">
+
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a [routerLink]="lang.link('/')">{{ lang.t()['blog.home'] }}</a>
+        <span aria-hidden="true">›</span>
+        <a [routerLink]="lang.link('/blog')">Blog</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">{{ p.title }}</span>
+      </nav>
+
+      <header class="post-head">
+        <span class="tag">{{ p.category }}</span>
+        <h1>{{ p.title }}</h1>
+        <p class="post-meta">
+          Miloš Dimitrijević ·
+          <time [attr.datetime]="p.published">{{ date(p.published) }}</time>
+          @if (p.updated !== p.published) {
+            · {{ lang.t()['blog.updated'] }} <time [attr.datetime]="p.updated">{{ date(p.updated) }}</time>
+          }
+          · {{ p.readingMinutes }} {{ lang.t()['blog.minutes'] }}
+        </p>
+      </header>
+
+      @if (lang.lang() !== 'de') {
+        <p class="note">{{ lang.t()['blog.germanOnly'] }}</p>
+      }
+
+      @if (content.value(); as c) {
+      <!-- Kurz gesagt -->
+      <div class="tldr">
+        <h2>{{ lang.t()['blog.tldr'] }}</h2>
+        <ul>
+          @for (t of c.tldr; track $index) { <li>{{ t }}</li> }
+        </ul>
+      </div>
+
+      <!-- Inhaltsverzeichnis -->
+      <nav class="toc" [attr.aria-label]="lang.t()['blog.toc']">
+        <h2>{{ lang.t()['blog.toc'] }}</h2>
+        <ol>
+          @for (s of c.sections; track s.id) {
+            <li><a [routerLink]="url()" [fragment]="s.id">{{ s.heading }}</a></li>
+          }
+          <li><a [routerLink]="url()" fragment="faq">{{ lang.t()['blog.faq'] }}</a></li>
+        </ol>
+      </nav>
+
+      <!-- Inhalt -->
+      <div class="prose">
+        @for (s of c.sections; track s.id) {
+          <section [id]="s.id">
+            <h2>{{ s.heading }}</h2>
+            <div [innerHTML]="s.html"></div>
+          </section>
+        }
+
+        <section id="faq">
+          <h2>{{ lang.t()['blog.faq'] }}</h2>
+          <div class="post-faq">
+            @for (f of c.faq; track $index) {
+              <details>
+                <summary>{{ f.q }}</summary>
+                <p>{{ f.a }}</p>
+              </details>
+            }
+          </div>
+        </section>
+      </div>
+
+      }
+
+      <!-- Aufruf -->
+      <div class="post-cta">
+        @if (p.cta === 'fakturio') {
+          <img src="assets/products/fakturio/fakturio-mark.svg" alt="" width="48" height="48">
+          <div>
+            <h2>{{ lang.t()['blog.cta.fakturio.title'] }}</h2>
+            <p>{{ lang.t()['blog.cta.fakturio.text'] }}</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn-solid" href="https://fakturio.at/" target="_blank" rel="noopener">{{ lang.t()['fk.cta.trial'] }}</a>
+            <a class="btn-line" [routerLink]="lang.link('/produkte/fakturio')">{{ lang.t()['products.more'] }}</a>
+          </div>
+        } @else {
+          <div>
+            <h2>{{ lang.t()['blog.cta.website.title'] }}</h2>
+            <p>{{ lang.t()['blog.cta.website.text'] }}</p>
+          </div>
+          <div class="cta-actions">
+            <button class="btn-solid" (click)="contact.request('web')">{{ lang.t()['services.cta'] }}</button>
+            <a class="btn-line" [routerLink]="lang.link('/')" fragment="services">{{ lang.t()['hero.cta.secondary'] }}</a>
+          </div>
+        }
+      </div>
+
+      <!-- Weitere Artikel -->
+      @if (others().length) {
+        <section class="more-posts">
+          <h2>{{ lang.t()['blog.more'] }}</h2>
+          <div class="blog-grid">
+            @for (o of others(); track o.slug) { <app-blog-card [post]="o" /> }
+          </div>
+        </section>
+      }
+    </div>
+  </article>
+} @else {
+  <section class="blog-page">
+    <div class="container">
+      <span class="tag">404</span>
+      <h1>{{ lang.t()['blog.notFound'] }}</h1>
+      <p><a [routerLink]="lang.link('/blog')">← {{ lang.t()['blog.all'] }}</a></p>
+    </div>
+  </section>
+}

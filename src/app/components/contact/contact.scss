@@ -66,6 +66,10 @@
   line-height: 1.55;
 
   &.link {
+    // mind. 24px hohe Tippfläche (WCAG 2.2 „Target Size")
+    display: flex;
+    align-items: center;
+    min-height: 26px;
     color: var(--text);
     transition: color var(--t-fast);
     &:hover { color: var(--accent); }

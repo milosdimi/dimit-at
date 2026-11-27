@@ -65,6 +65,23 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dimit.at/produkte/fakturio"/>
   </url>
 
+  <!-- Blog (nur Deutsch) – neuen Artikel hier ergänzen -->
+  <url>
+    <loc>https://dimit.at/blog</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dimit.at/blog/website-erstellen-lassen-kufstein</loc>
+    <lastmod>2026-11-27</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dimit.at/blog/e-rechnung-kleinunternehmer-oesterreich</loc>
+    <lastmod>2026-11-27</lastmod>
+    <priority>0.7</priority>
+  </url>
+
   <!-- Rechtliches (nur Deutsch) -->
   <url>
     <loc>https://dimit.at/impressum</loc>

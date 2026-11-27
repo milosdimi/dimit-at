@@ -11,6 +11,7 @@ export const SR: Translations = {
   'nav.aria.main': 'Glavna navigacija',
   'nav.aria.home': 'Dimit – početna strana',
   'nav.aria.menu': 'Otvori ili zatvori meni',
+  'nav.skip':      'Preskoči na sadržaj',
   'nav.aria.lang': 'Izaberi jezik',
 
   // ── Opšte ───────────────────────────────────────────────────
@@ -315,4 +316,28 @@ export const SR: Translations = {
   'seo.datenschutz.desc':  'Politika privatnosti kompanije Dimit (na nemačkom).',
   'seo.notfound.title':    'Stranica nije pronađena | Dimit',
   'seo.notfound.desc':     'Ova stranica ne postoji na dimit.at.',
+
+  // ── Blog ────────────────────────────────────────────────────
+  'nav.blog':              'Blog',
+  'blog.home':             'Početna',
+  'blog.title':            'Blog – saveti o sajtovima, softveru i fakturisanju',
+  'blog.subtitle':         'Praktično znanje za preduzetnike i mala preduzeća u Austriji.',
+  'blog.teaser.title':     'Sa bloga',
+  'blog.teaser.subtitle':  'Odgovori na pitanja koja mi klijenti često postavljaju (na nemačkom).',
+  'blog.readMore':         'Pročitaj',
+  'blog.minutes':          'min čitanja',
+  'blog.updated':          'ažurirano',
+  'blog.tldr':             'Ukratko',
+  'blog.toc':              'Sadržaj',
+  'blog.faq':              'Česta pitanja',
+  'blog.more':             'Još članaka',
+  'blog.all':              'Svi članci',
+  'blog.notFound':         'Članak nije pronađen',
+  'blog.germanOnly':       'Članci na blogu su trenutno dostupni samo na nemačkom.',
+  'blog.cta.website.title':'Želiš sajt koji se pronalazi na Google-u?',
+  'blog.cta.website.text': 'Pravim sajtove za firme i privatna lica u Austriji, Nemačkoj i Srbiji – brze, u skladu sa GDPR i sa svim što treba.',
+  'blog.cta.fakturio.title':'Fakture i e-fakture uz Fakturio',
+  'blog.cta.fakturio.text': 'Fakturio pravi ZUGFeRD i XRechnung, automatski dodaje napomenu za male preduzetnike i radi u pregledaču. Basic je besplatan.',
+  'seo.blog.title':        'Blog | Dimit',
+  'seo.blog.desc':         'Praktični saveti za preduzetnike i mala preduzeća u Austriji (na nemačkom).',
 };

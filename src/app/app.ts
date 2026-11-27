@@ -12,6 +12,7 @@ import { ViewportScroller, isPlatformBrowser } from '@angular/common';
 import { NavbarComponent }  from './components/navbar/navbar';
 import { FooterComponent }  from './components/footer/footer';
 import { SeoService }       from './services/seo.service';
+import { LanguageService }  from './services/language.service';
 
 @Component({
   selector: 'app-root',
@@ -23,6 +24,9 @@ import { SeoService }       from './services/seo.service';
 export class App implements OnInit {
   @ViewChild('cursorDot',  { static: true }) cursorDot!:  ElementRef<HTMLElement>;
   @ViewChild('cursorRing', { static: true }) cursorRing!: ElementRef<HTMLElement>;
+  @ViewChild('mainEl',     { static: true }) mainEl!:     ElementRef<HTMLElement>;
+
+  lang = inject(LanguageService);
 
   private isMobile = true;   // bis zum Browser-Check: kein Custom-Cursor
   private isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
@@ -31,6 +35,13 @@ export class App implements OnInit {
     inject(SeoService).init();
     // Anker-Sprünge (/#contact) landen unter der fixen Navbar (72px)
     inject(ViewportScroller).setOffset([0, 72]);
+  }
+
+  /** „Zum Inhalt springen": Fokus auf <main> (ohne die URL zu ändern) */
+  skipToMain(e: Event): void {
+    e.preventDefault();
+    this.mainEl.nativeElement.focus();
+    this.mainEl.nativeElement.scrollIntoView();
   }
 
   ngOnInit(): void {

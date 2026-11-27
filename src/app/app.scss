@@ -32,3 +32,23 @@
 
   @media not all and (pointer: fine) and (min-width: 769px) { display: none; }
 }
+
+// ── „Zum Inhalt springen" ─────────────────────────────────────
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100000;
+  padding: 10px 18px;
+  border-radius: var(--r-full);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transform: translateY(-200%);
+  transition: transform var(--t-fast) var(--ease);
+
+  &:focus { transform: none; color: var(--on-accent); }
+}
+
+main:focus { outline: none; }

@@ -1,6 +1,6 @@
 # TODO – Dimit Website
 
-Stand: 26.11.2026 · Phase 0, 1, 3, 4, 5 + 6 erledigt ✅ (Phase 2 Routing teilweise)
+Stand: 26.11.2026 · Phase 0, 1, 3, 4, 5, 6, 7 + Blog erledigt ✅ (Phase 2 Routing teilweise)
 Reihenfolge = Priorität. Fragen an Milos stehen in [OFFENE-PUNKTE.md](OFFENE-PUNKTE.md).
 
 Legende: 🔴 muss vor Go-Live · 🟠 wichtig · 🟢 nice to have
@@ -125,7 +125,10 @@ Aktuell ist alles **eine einzige Seite** und `app.routes.ts` ist leer. Für Prod
 - [x] 🟠 JSON-LD Strukturdaten: `LocalBusiness`/`ProfessionalService` (Kufstein), `Person`, `SoftwareApplication` für Fakturio
 - [x] 🟠 **Favicon ist noch das Angular-Standard-Icon!** → Favicon-Set aus `C:\DEV\dimit\img\` übernehmen (favicon.svg, apple-touch-icon, webmanifest)
 - [ ] 🟢 Google Business Profil verlinken / Bewertungen
-- [ ] 🟠 **Blog** (`/blog`, `/blog/:slug`) für SEO + GEO (z. B. „Website erstellen lassen Kufstein“, „E-Rechnung für Kleinunternehmer“). Artikel als Markdown/JSON im Projekt, vorgerendert
+- [x] 🟠 **Blog** (`/blog`, `/blog/:slug`, nur Deutsch) – 2 Artikel: „Website erstellen lassen in Kufstein“, „E-Rechnung für Kleinunternehmer“; vorgerendert, JSON-LD (BlogPosting, FAQPage, Breadcrumb), Teaser auf der Startseite
+- [ ] 🟠 Milos: Blog-Artikel gegenlesen (Fakten, Ton, Preis-Richtwerte Domain/Hosting) – `src/app/blog/posts/*.ts`
+- [ ] 🟢 Weitere Artikel-Ideen: „Google-Unternehmensprofil einrichten“, „n8n: Abläufe automatisieren für kleine Firmen“, „WordPress oder individuell?“, „Rechnung schreiben als Kleinunternehmer“ (→ Fakturio)
+- [ ] 🟢 Später: Sprachdateien (EN/SR) bei Bedarf nachladen statt im Hauptpaket (Budget aktuell 517 KB roh / 134 KB gzip)
 - [ ] 🟢 GEO: klare FAQ-Texte + Strukturdaten, damit ChatGPT, Perplexity & Co. Dimit empfehlen können
 
 - [x] 🟢 `llms.txt` für KI-Crawler (GEO)
@@ -150,9 +153,11 @@ Aktuell ist alles **eine einzige Seite** und `app.routes.ts` ist leer. Für Prod
 
 - [x] 🟠 `prefers-reduced-motion` respektieren (aktuell nirgends) – Animationen, Orbs und Cursor abschalten
 - [x] 🟠 Custom Cursor nur bei echter Maus (`(pointer: fine)`) statt nur Breite ≤ 768 px; Mousemove per `requestAnimationFrame`
-- [ ] 🟠 Mobile-Menü: Fokus im Menü halten (Focus-Trap), Fokus nach Schließen zurück auf Burger
+- [x] 🟠 Mobile-Menü: Fokus im Menü halten (Focus-Trap), Fokus nach Schließen zurück auf Burger
 - [ ] 🟢 Scroll-Listener in Navbar drosseln / passive
-- [ ] 🟢 Kontrast der Grau-Texte prüfen (Lighthouse)
+- [x] 🟢 Kontrast der Grau-Texte geprüft (axe-core) – Footer-Grau angehoben
+- [x] 🟢 „Zum Inhalt springen"-Link, Footer-Überschriften h4 → h2, Tippflächen ≥ 24 px, Formular mit `aria-invalid` + verknüpften Fehlermeldungen
+- [x] ✅ axe-core (WCAG 2.2 AA): **0 Verstöße** auf Startseite, Fakturio, Impressum – Desktop, Handy, Menü offen
 - [ ] 🟢 Cookie-Banner nur nötig, wenn Analytics/externe Dienste kommen (aktuell nicht nötig 👍)
 
 ## Phase 8 – Qualität, Doku, Deployment

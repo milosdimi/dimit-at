@@ -44,12 +44,13 @@
 
         <!-- Quick links -->
         <div class="footer-col">
-          <h4>{{ lang.t()['footer.links'] }}</h4>
+          <h2 class="f-title">{{ lang.t()['footer.links'] }}</h2>
           <ul>
             <li><a [href]="lang.link('/') + '#about'"    (click)="$event.preventDefault(); scroll.to('about')">{{ lang.t()['nav.about'] }}</a></li>
             <li><a [href]="lang.link('/') + '#services'" (click)="$event.preventDefault(); scroll.to('services')">{{ lang.t()['nav.services'] }}</a></li>
             <li><a [href]="lang.link('/') + '#products'" (click)="$event.preventDefault(); scroll.to('products')">{{ lang.t()['nav.products'] }}</a></li>
             <li><a [routerLink]="lang.link('/produkte/fakturio')">Fakturio</a></li>
+            <li><a [routerLink]="lang.link('/blog')">{{ lang.t()['nav.blog'] }}</a></li>
             <li><a [href]="lang.link('/') + '#projects'" (click)="$event.preventDefault(); scroll.to('projects')">{{ lang.t()['nav.projects'] }}</a></li>
             <li><a [href]="lang.link('/') + '#contact'"  (click)="$event.preventDefault(); scroll.to('contact')">{{ lang.t()['nav.contact'] }}</a></li>
           </ul>
@@ -57,7 +58,7 @@
 
         <!-- Rechtliches -->
         <div class="footer-col">
-          <h4>{{ lang.t()['footer.legal'] }}</h4>
+          <h2 class="f-title">{{ lang.t()['footer.legal'] }}</h2>
           <ul>
             <li><a [routerLink]="lang.link('/impressum')">{{ lang.t()['footer.imprint'] }}</a></li>
             <li><a [routerLink]="lang.link('/datenschutz')">{{ lang.t()['footer.privacy'] }}</a></li>
@@ -67,7 +68,7 @@
 
         <!-- Contact -->
         <div class="footer-col">
-          <h4>{{ lang.t()['nav.contact'] }}</h4>
+          <h2 class="f-title">{{ lang.t()['nav.contact'] }}</h2>
           <ul>
             <li><a href="mailto:dm@dimit.at">dm&#64;dimit.at</a></li>
             <li><a href="tel:+436642178313">+43 664 2178313</a></li>

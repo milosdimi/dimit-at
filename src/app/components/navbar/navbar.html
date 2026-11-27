@@ -12,6 +12,7 @@
       <button class="nav-link" (click)="scrollTo('about')">{{ lang.t()['nav.about'] }}</button>
       <button class="nav-link" (click)="scrollTo('services')">{{ lang.t()['nav.services'] }}</button>
       <button class="nav-link" (click)="scrollTo('products')">{{ lang.t()['nav.products'] }}</button>
+      <a class="nav-link" [routerLink]="lang.link('/blog')" routerLinkActive="active">{{ lang.t()['nav.blog'] }}</a>
       <button class="nav-link" (click)="scrollTo('projects')">{{ lang.t()['nav.projects'] }}</button>
       <button class="nav-link" (click)="scrollTo('contact')">{{ lang.t()['nav.contact'] }}</button>
     </nav>
@@ -35,7 +36,10 @@
 
       <!-- Hamburger – nur auf Mobile sichtbar -->
       <button
+        #burgerBtn
+        type="button"
         class="burger"
+        aria-controls="mobile-nav"
         [class.open]="menuOpen()"
         (click)="toggleMenu()"
         [attr.aria-label]="lang.t()['nav.aria.menu']"
@@ -51,17 +55,19 @@
 
 <!-- Mobile Menu – außerhalb des <header> damit kein Overflow-Clip-Problem -->
 <div
+  id="mobile-nav"
   class="mobile-nav"
   [class.open]="menuOpen()"
   [attr.aria-hidden]="!menuOpen()"
   role="dialog"
+  aria-modal="true"
   [attr.aria-label]="lang.t()['nav.aria.main']"
 >
   <!-- Backdrop (Klick schließt das Menu) -->
-  <div class="mn-backdrop" (click)="closeMenu()"></div>
+  <div class="mn-backdrop" (click)="closeMenu()" aria-hidden="true"></div>
 
   <!-- Menu Panel -->
-  <div class="mn-panel">
+  <div class="mn-panel" #menuPanel>
 
     <!-- Links -->
     <nav class="mn-links">
@@ -69,7 +75,8 @@
       <button class="mn-link" (click)="scrollTo('services')" [style.--i]="1">{{ lang.t()['nav.services'] }}</button>
       <button class="mn-link" (click)="scrollTo('products')" [style.--i]="2">{{ lang.t()['nav.products'] }}</button>
       <button class="mn-link" (click)="scrollTo('projects')" [style.--i]="3">{{ lang.t()['nav.projects'] }}</button>
-      <button class="mn-link" (click)="scrollTo('contact')"  [style.--i]="4">{{ lang.t()['nav.contact']  }}</button>
+      <a class="mn-link" [routerLink]="lang.link('/blog')" (click)="closeMenu(false)" [style.--i]="4">{{ lang.t()['nav.blog'] }}</a>
+      <button class="mn-link" (click)="scrollTo('contact')"  [style.--i]="5">{{ lang.t()['nav.contact']  }}</button>
     </nav>
 
     <!-- Divider -->

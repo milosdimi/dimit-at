@@ -114,10 +114,13 @@
               type="text"
               formControlName="name"
               [class.error]="isInvalid(name)"
+              [attr.aria-invalid]="isInvalid(name)"
+              [attr.aria-describedby]="isInvalid(name) ? 'cf-name-err' : null"
+              required
               autocomplete="name"
             >
             @if (isInvalid(name)) {
-              <span class="err-msg">{{ lang.t()['contact.err.name'] }}</span>
+              <span class="err-msg" id="cf-name-err" role="alert">{{ lang.t()['contact.err.name'] }}</span>
             }
           </div>
 
@@ -128,10 +131,13 @@
               type="email"
               formControlName="email"
               [class.error]="isInvalid(email)"
+              [attr.aria-invalid]="isInvalid(email)"
+              [attr.aria-describedby]="isInvalid(email) ? 'cf-email-err' : null"
+              required
               autocomplete="email"
             >
             @if (isInvalid(email)) {
-              <span class="err-msg">{{ lang.t()['contact.err.email'] }}</span>
+              <span class="err-msg" id="cf-email-err" role="alert">{{ lang.t()['contact.err.email'] }}</span>
             }
           </div>
 
@@ -152,9 +158,12 @@
               rows="5"
               formControlName="message"
               [class.error]="isInvalid(message)"
+              [attr.aria-invalid]="isInvalid(message)"
+              [attr.aria-describedby]="isInvalid(message) ? 'cf-message-err' : null"
+              required
             ></textarea>
             @if (isInvalid(message)) {
-              <span class="err-msg">{{ lang.t()['contact.err.message'] }}</span>
+              <span class="err-msg" id="cf-message-err" role="alert">{{ lang.t()['contact.err.message'] }}</span>
             }
           </div>
 
@@ -166,13 +175,14 @@
 
           <div class="field field--check">
             <label class="check">
-              <input type="checkbox" formControlName="privacy" [class.error]="isInvalid(privacy)">
+              <input type="checkbox" formControlName="privacy" [class.error]="isInvalid(privacy)"
+                     [attr.aria-invalid]="isInvalid(privacy)" [attr.aria-describedby]="isInvalid(privacy) ? 'cf-privacy-err' : null" required>
               <span>
                 {{ lang.t()['contact.form.privacy.before'] }}<a [routerLink]="lang.link('/datenschutz')">{{ lang.t()['contact.form.privacy.link'] }}</a>{{ lang.t()['contact.form.privacy.after'] }}
               </span>
             </label>
             @if (isInvalid(privacy)) {
-              <span class="err-msg">{{ lang.t()['contact.err.privacy'] }}</span>
+              <span class="err-msg" id="cf-privacy-err" role="alert">{{ lang.t()['contact.err.privacy'] }}</span>
             }
           </div>
 

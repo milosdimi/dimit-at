@@ -10,7 +10,7 @@ import { HomePage } from './pages/home/home';
  *
  * data.lang → Sprache der Seite (setzt LanguageService)
  * data.seo  → Schlüssel für Titel + Beschreibung (seo.<key>.title|desc in i18n/<sprache>.ts)
- * data.legal → Rechtstext nur auf Deutsch: EN/SR-Version ist noindex + canonical auf DE
+ * data.legal / data.germanOnly → Inhalt nur auf Deutsch: EN/SR-Version ist noindex + canonical auf DE
  *
  * Neue Seite? Hier eintragen + Texte + public/sitemap.xml
  */
@@ -27,6 +27,16 @@ const pages = (lang: Lang): Routes => [
     data: { lang, seo: 'fakturio' },
   },
   { path: 'produkte', redirectTo: lang === 'de' ? '/' : `/${lang}`, pathMatch: 'full' },
+  {
+    path: 'blog',
+    loadComponent: () => import('./pages/blog/blog-list').then(m => m.BlogListPage),
+    data: { lang, seo: 'blog', germanOnly: true },
+  },
+  {
+    path: 'blog/:slug',
+    loadComponent: () => import('./pages/blog/blog-post').then(m => m.BlogPostPage),
+    data: { lang, seo: 'post', germanOnly: true },
+  },
   {
     path: 'impressum',
     loadComponent: () => import('./pages/legal/impressum').then(m => m.ImpressumPage),

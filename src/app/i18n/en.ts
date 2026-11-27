@@ -11,6 +11,7 @@ export const EN: Translations = {
   'nav.aria.main': 'Main navigation',
   'nav.aria.home': 'Dimit – home',
   'nav.aria.menu': 'Open or close menu',
+  'nav.skip':      'Skip to content',
   'nav.aria.lang': 'Change language',
 
   // ── Common ──────────────────────────────────────────────────
@@ -315,4 +316,28 @@ export const EN: Translations = {
   'seo.datenschutz.desc':  'Privacy policy of Dimit (in German).',
   'seo.notfound.title':    'Page not found | Dimit',
   'seo.notfound.desc':     'This page does not exist on dimit.at.',
+
+  // ── Blog ────────────────────────────────────────────────────
+  'nav.blog':              'Blog',
+  'blog.home':             'Home',
+  'blog.title':            'Blog – tips on websites, software & invoicing',
+  'blog.subtitle':         'Practical knowledge for freelancers and small businesses in Austria.',
+  'blog.teaser.title':     'From the blog',
+  'blog.teaser.subtitle':  'Answers to questions clients often ask me (in German).',
+  'blog.readMore':         'Read more',
+  'blog.minutes':          'min read',
+  'blog.updated':          'updated',
+  'blog.tldr':             'In short',
+  'blog.toc':              'Contents',
+  'blog.faq':              'FAQ',
+  'blog.more':             'More articles',
+  'blog.all':              'All articles',
+  'blog.notFound':         'Article not found',
+  'blog.germanOnly':       'Blog articles are currently available in German only.',
+  'blog.cta.website.title':'Want a website that gets found?',
+  'blog.cta.website.text': 'I build websites for businesses and individuals in Austria and beyond – fast, GDPR-compliant and complete.',
+  'blog.cta.fakturio.title':'Invoices and e-invoices with Fakturio',
+  'blog.cta.fakturio.text': 'Fakturio creates ZUGFeRD and XRechnung, adds the small-business note automatically and runs in your browser. Basic is free.',
+  'seo.blog.title':        'Blog | Dimit',
+  'seo.blog.desc':         'Practical tips for freelancers and small businesses in Austria (in German).',
 };

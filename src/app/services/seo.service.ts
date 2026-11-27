@@ -4,6 +4,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRouteSnapshot, NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { LANGUAGES, LanguageService } from './language.service';
+import { findPost } from '../blog/posts';
 
 const BASE_URL = 'https://dimit.at';
 
@@ -33,13 +34,21 @@ export class SeoService {
 
     const t       = this.lang.t();
     const key     = route.data['seo'] as string | undefined;
-    const legal   = !!route.data['legal'];
+    // nur auf Deutsch vorhanden (Rechtstexte, Blog)
+    const legal   = !!route.data['legal'] || !!route.data['germanOnly'];
     const noindex = !!route.data['noindex'];
     const current = this.lang.lang();
     const path    = LanguageService.stripPrefix(this.router.url);   // Pfad ohne /en, /sr
 
-    const title = key ? t[`seo.${key}.title`] : undefined;
-    const desc  = key ? t[`seo.${key}.desc`]  : undefined;
+    let title = key ? t[`seo.${key}.title`] : undefined;
+    let desc  = key ? t[`seo.${key}.desc`]  : undefined;
+
+    // Blog-Artikel: Titel + Beschreibung kommen aus dem Artikel selbst
+    if (key === 'post') {
+      const post = findPost(route.paramMap.get('slug'));
+      title = post ? `${post.seoTitle} | Dimit` : t['seo.notfound.title'];
+      desc  = post?.description ?? t['seo.notfound.desc'];
+    }
     const url   = (lang: string) => BASE_URL + this.lang.link(path, lang as never);
 
     if (title) {

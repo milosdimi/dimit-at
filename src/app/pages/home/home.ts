@@ -7,6 +7,7 @@ import { ProductsComponent } from '../../components/products/products';
 import { ProjectsComponent } from '../../components/projects/projects';
 import { TestimonialsComponent } from '../../components/testimonials/testimonials';
 import { FaqComponent } from '../../components/faq/faq';
+import { BlogTeaserComponent } from '../../components/blog-teaser/blog-teaser';
 import { ContactComponent } from '../../components/contact/contact';
 import { ScrollAnimateDirective } from '../../directives/scroll-animate.directive';
 import { LanguageService } from '../../services/language.service';
@@ -17,7 +18,7 @@ import { LanguageService } from '../../services/language.service';
   standalone: true,
   imports: [
     HeroComponent, AboutComponent, ServicesComponent, ProcessComponent, ProductsComponent,
-    ProjectsComponent, TestimonialsComponent, FaqComponent, ContactComponent, ScrollAnimateDirective,
+    ProjectsComponent, TestimonialsComponent, FaqComponent, BlogTeaserComponent, ContactComponent, ScrollAnimateDirective,
   ],
   template: `
     <app-hero />
@@ -27,6 +28,7 @@ import { LanguageService } from '../../services/language.service';
     <app-products />
     <app-projects />
     <app-testimonials />
+    <app-blog-teaser />
 
     <section class="section" id="faq">
       <div class="container">

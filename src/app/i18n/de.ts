@@ -11,6 +11,7 @@ export const DE: Translations = {
   'nav.aria.main': 'Hauptnavigation',
   'nav.aria.home': 'Dimit – zur Startseite',
   'nav.aria.menu': 'Menü öffnen oder schließen',
+  'nav.skip':      'Zum Inhalt springen',
   'nav.aria.lang': 'Sprache wechseln',
 
   // ── Allgemein ───────────────────────────────────────────────
@@ -315,4 +316,28 @@ export const DE: Translations = {
   'seo.datenschutz.desc':  'Datenschutzerklärung von Dimit: welche Daten beim Besuch von dimit.at verarbeitet werden.',
   'seo.notfound.title':    'Seite nicht gefunden | Dimit',
   'seo.notfound.desc':     'Diese Seite gibt es auf dimit.at nicht.',
+
+  // ── Blog ────────────────────────────────────────────────────
+  'nav.blog':              'Blog',
+  'blog.home':             'Start',
+  'blog.title':            'Blog – Tipps zu Websites, Software & Rechnungen',
+  'blog.subtitle':         'Praktisches Wissen für Selbstständige und kleine Firmen in Österreich – verständlich erklärt, ohne Fachchinesisch.',
+  'blog.teaser.title':     'Aus dem Blog',
+  'blog.teaser.subtitle':  'Antworten auf Fragen, die mir Kunden oft stellen.',
+  'blog.readMore':         'Weiterlesen',
+  'blog.minutes':          'Min. Lesezeit',
+  'blog.updated':          'aktualisiert',
+  'blog.tldr':             'Kurz gesagt',
+  'blog.toc':              'Inhalt',
+  'blog.faq':              'Häufige Fragen',
+  'blog.more':             'Weitere Artikel',
+  'blog.all':              'Alle Artikel',
+  'blog.notFound':         'Artikel nicht gefunden',
+  'blog.germanOnly':       'Die Blog-Artikel gibt es derzeit nur auf Deutsch.',
+  'blog.cta.website.title':'Du möchtest eine Website, die gefunden wird?',
+  'blog.cta.website.text': 'Ich erstelle Websites für Firmen und Privatpersonen in Kufstein, Tirol und ganz Österreich – schnell, DSGVO-konform und mit allem drum und dran.',
+  'blog.cta.fakturio.title':'Rechnungen und E-Rechnungen mit Fakturio',
+  'blog.cta.fakturio.text': 'Fakturio erstellt ZUGFeRD und XRechnung, setzt den Kleinunternehmer-Hinweis automatisch und läuft im Browser. Basic ist kostenlos.',
+  'seo.blog.title':        'Blog – Tipps zu Websites, Software & Rechnungen | Dimit',
+  'seo.blog.desc':         'Praktische Tipps für Selbstständige und kleine Firmen in Österreich: Website erstellen lassen, E-Rechnung, Software und mehr.',
 };

@@ -50,6 +50,7 @@ index.csr.html                 → Fallback für unbekannte Adressen (404)
 | Projekte | `src/app/models/project.model.ts` – Platzhalter ersetzen (Beispiel steht in der Datei) |
 | Kundenstimmen | `src/app/models/testimonial.model.ts` – Sektion erscheint automatisch |
 | Neue Seite | `src/app/app.routes.ts` + SEO-Texte `seo.<key>.*` + `public/sitemap.xml` |
+| **Blog-Artikel** | Text: `src/app/blog/posts/<slug>.ts` (bestehenden kopieren) · Eintrag mit Titel/Datum/`load`: `src/app/blog/posts.ts` · dann `public/sitemap.xml` + `public/llms.txt`. Routen, Vorrendern, SEO + JSON-LD passieren automatisch. |
 | Farben | `src/styles/_variables.scss` |
 | Kontaktformular (Empfänger, Themen) | `public/contact.php` |
 

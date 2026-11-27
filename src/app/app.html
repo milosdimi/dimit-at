@@ -1,10 +1,13 @@
+<!-- Für Tastatur-/Screenreader-Nutzer: erscheint beim ersten Tab -->
+<a class="skip-link" href="#main" (click)="skipToMain($event)">{{ lang.t()['nav.skip'] }}</a>
+
 <!-- Custom cursor (desktop only) -->
 <div class="cursor-dot"  #cursorDot  aria-hidden="true"></div>
 <div class="cursor-ring" #cursorRing aria-hidden="true"></div>
 
 <app-navbar></app-navbar>
 
-<main>
+<main id="main" tabindex="-1" #mainEl>
   <router-outlet></router-outlet>
 </main>
 

@@ -202,7 +202,7 @@
       }
 
       // Staggered Link-Animation
-      @for $i from 0 through 4 {
+      @for $i from 0 through 5 {
         .mn-link:nth-child(#{$i + 1}) {
           opacity: 1;
           transform: translateX(0);
@@ -329,3 +329,8 @@
 
   &:hover { color: var(--accent); }
 }
+
+// Blog ist ein echter Link (<a>) – gleich aussehen wie die Buttons
+a.nav-link { display: inline-flex; align-items: center; text-decoration: none; }
+a.mn-link  { display: flex; text-decoration: none; }
+.nav-link.active { color: var(--accent); }

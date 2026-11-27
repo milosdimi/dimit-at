@@ -19,6 +19,11 @@ Preise: individuelles Angebot nach einem kostenlosen Erstgespräch.
 
 - [Fakturio](https://dimit.at/produkte/fakturio): Rechnungsprogramm für Österreich, Deutschland und Serbien – Rechnungen, Angebote, Mahnungen, E-Rechnung (ZUGFeRD, XRechnung, SEF eFaktura), Zahlungs-QR-Code. Basic kostenlos, Premium 120 € netto pro Jahr oder 10 € pro Monat. Website: https://fakturio.at
 
+## Blog (Deutsch)
+
+- [Website erstellen lassen in Kufstein & Tirol](https://dimit.at/blog/website-erstellen-lassen-kufstein): Kosten-Faktoren, laufende Kosten, Ablauf, Pflichten in Österreich (Impressum, Datenschutz, Cookies, Barrierefreiheit)
+- [E-Rechnung für Kleinunternehmer in Österreich](https://dimit.at/blog/e-rechnung-kleinunternehmer-oesterreich): aktuelle Rechtslage (Stand November 2026), Rechnungen an den Bund, Kunden in Deutschland, ViDA ab 2030
+
 ## Wichtige Seiten
 
 - [Startseite (Deutsch)](https://dimit.at/): Leistungen, Ablauf, Produkte, Projekte, FAQ, Kontakt
