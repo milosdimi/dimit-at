@@ -22,9 +22,16 @@
 
         <!-- Marke: DIMIT – DOES IT (Deko, die eigentliche Überschrift ist die H1 darunter) -->
         <div class="brand-lockup" aria-hidden="true">
-          <div class="hero-title">
-            @for (l of letters; track $index) {
-              <span class="letter" [style.animation-delay]="($index * 90) + 'ms'">{{ l }}</span>
+          <!-- Matrix-Effekt: .final hält die Breite, .glyph zeigt das flackernde Zeichen -->
+          <div class="hero-title" (mouseenter)="replay()">
+            @for (l of letters; track $index; let i = $index) {
+              <span class="letter" [class.locked]="resolved()[i]" [style.--i]="i">
+                <span class="final">{{ l }}</span>
+                @if (!resolved()[i]) {
+                  <span class="glyph">{{ glyphs()[i] }}</span>
+                  <span class="rain"></span>
+                }
+              </span>
             }
           </div>
           <div class="hero-slogan">
@@ -76,15 +83,18 @@
               <rect class="mark-cursor" x="63" y="70" width="17" height="9" rx="2"/>
             </svg>
 
+            <!-- Tipp-Effekt: Befehle werden Zeichen für Zeichen getippt (hero.ts) -->
             <ul class="term-lines">
-              @for (line of termLines; track $index) {
-                <li [class]="line.type" [style.animation-delay]="(1400 + $index * 450) + 'ms'">
-                  @if (line.type === 'cmd') { <b>$</b> }
-                  @if (line.type === 'ok')  { <b>✓</b> }
-                  {{ lang.t()[line.key] }}
-                </li>
+              @for (line of termLines; track $index; let i = $index) {
+                @if (i < shownLines()) {
+                  <li [class]="line.type">
+                    <b>{{ line.type === 'cmd' ? '$' : '✓' }}</b>{{ typed()[i] }}@if (typingLine() === i) {<i class="caret-i"></i>}
+                  </li>
+                }
               }
-              <li class="cmd caret" [style.animation-delay]="(1400 + termLines.length * 450) + 'ms'"><b>$</b> <i></i></li>
+              @if (finished()) {
+                <li class="cmd"><b>$</b><i class="caret-i blink"></i></li>
+              }
             </ul>
           </div>
         </div>
