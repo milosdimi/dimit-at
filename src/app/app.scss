@@ -13,7 +13,7 @@
   mix-blend-mode: screen;
   transition: opacity 0.2s ease;
 
-  @media (max-width: 768px) { display: none; }
+  @media not all and (pointer: fine) and (min-width: 769px) { display: none; }
 }
 
 .cursor-ring {
@@ -30,5 +30,5 @@
   // Slight lag for the trailing effect
   transition: left 0.1s ease-out, top 0.1s ease-out, opacity 0.2s ease;
 
-  @media (max-width: 768px) { display: none; }
+  @media not all and (pointer: fine) and (min-width: 769px) { display: none; }
 }

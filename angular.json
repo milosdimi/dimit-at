@@ -32,7 +32,17 @@
               {
                 "glob": "**/*",
                 "input": "src/assets",
-                "output": "assets"
+                "output": "assets",
+                "ignore": [
+                  "fonts/**",
+                  "logo/kit/**",
+                  "**/.gitkeep"
+                ]
+              },
+              {
+                "glob": "logo-horizontal/dimit-logo-fuer-dunkle-hintergruende.svg",
+                "input": "src/assets/logo/kit",
+                "output": "assets/logo/kit"
               }
             ],
             "styles": [

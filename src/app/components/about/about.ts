@@ -17,18 +17,18 @@ export interface TechItem {
 export class AboutComponent {
   lang = inject(LanguageService);
 
-  // SVGs aus assets/tehc-icon/ wo vorhanden, sonst nur Text-Chip
+  // SVGs aus assets/tech-icons/ wo vorhanden, sonst nur Text-Chip
   readonly tech: TechItem[] = [
-    { name: 'HTML',            icon: 'assets/tehc-icon/html.svg'                 },
-    { name: 'CSS',             icon: 'assets/tehc-icon/css.svg'                  },
-    { name: 'JavaScript',      icon: 'assets/tehc-icon/js.svg'                   },
-    { name: 'TypeScript',      icon: 'assets/tehc-icon/ts.svg'                   },
-    { name: 'Angular',         icon: 'assets/tehc-icon/angular.svg'              },
-    { name: 'Firebase',        icon: 'assets/tehc-icon/fb.svg'                   },
-    { name: 'Supabase',        icon: 'assets/tehc-icon/supabase-logo-icon.svg'   },
-    { name: 'Material Design', icon: 'assets/tehc-icon/md.svg'                   },
-    { name: 'REST API',        icon: 'assets/tehc-icon/api.svg'                  },
-    { name: 'Git',             icon: 'assets/tehc-icon/git.svg'                  },
+    { name: 'HTML',            icon: 'assets/tech-icons/html.svg'                 },
+    { name: 'CSS',             icon: 'assets/tech-icons/css.svg'                  },
+    { name: 'JavaScript',      icon: 'assets/tech-icons/js.svg'                   },
+    { name: 'TypeScript',      icon: 'assets/tech-icons/ts.svg'                   },
+    { name: 'Angular',         icon: 'assets/tech-icons/angular.svg'              },
+    { name: 'Firebase',        icon: 'assets/tech-icons/fb.svg'                   },
+    { name: 'Supabase',        icon: 'assets/tech-icons/supabase-logo-icon.svg'   },
+    { name: 'Material Design', icon: 'assets/tech-icons/md.svg'                   },
+    { name: 'REST API',        icon: 'assets/tech-icons/api.svg'                  },
+    { name: 'Git',             icon: 'assets/tech-icons/git.svg'                  },
     { name: 'Python'                                                              },
     { name: 'Django'                                                              },
     { name: 'DRF'                                                                 },

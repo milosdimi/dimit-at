@@ -62,29 +62,19 @@
   z-index: 1;
   padding-top: var(--nav-height);
 
-  .location-badge, .hero-h1, .hero-lead, .hero-ctas {
-    opacity: 0;
-    transform: translateY(22px);
-    transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
-  }
-  .hero-visual {
-    opacity: 0;
-    transform: translateX(40px);
-    transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
-  }
-  .scroll-indicator {
-    opacity: 0;
-    transition: opacity 0.6s var(--ease-out) 1.6s;
-  }
+  // Reine CSS-Animationen: starten sofort mit dem vorgerenderten HTML,
+  // ohne auf JavaScript zu warten → Text ist schnell sichtbar (gut für LCP / Google).
+  .location-badge   { animation: fadeUp 0.6s var(--ease-out) 0.05s both; }
+  .hero-h1          { animation: fadeUp 0.6s var(--ease-out) 0.12s both; }
+  .hero-lead        { animation: fadeUp 0.6s var(--ease-out) 0.2s  both; }
+  .hero-ctas        { animation: fadeUp 0.6s var(--ease-out) 0.3s  both; }
+  .hero-visual      { animation: slideInRight 0.9s var(--ease-out) 0.25s both; }
+  .scroll-indicator { animation: fadeIn 0.6s var(--ease-out) 1.4s both; }
+}
 
-  &.ready {
-    .location-badge   { opacity: 1; transform: none; transition-delay: 0.35s; }
-    .hero-h1          { opacity: 1; transform: none; transition-delay: 0.9s;  }
-    .hero-lead        { opacity: 1; transform: none; transition-delay: 1.05s; }
-    .hero-ctas        { opacity: 1; transform: none; transition-delay: 1.2s;  }
-    .hero-visual      { opacity: 1; transform: none; transition-delay: 0.5s;  }
-    .scroll-indicator { opacity: 1; }
-  }
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: none; }
 }
 
 // ── Two-column grid ───────────────────────────────────────────

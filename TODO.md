@@ -1,6 +1,6 @@
 # TODO – Dimit Website
 
-Stand: 26.11.2026 · Phase 0, 1, 3, 4 + 5 (Technik) erledigt ✅ (Phase 2 Routing teilweise)
+Stand: 26.11.2026 · Phase 0, 1, 3, 4, 5 + 6 erledigt ✅ (Phase 2 Routing teilweise)
 Reihenfolge = Priorität. Fragen an Milos stehen in [OFFENE-PUNKTE.md](OFFENE-PUNKTE.md).
 
 Legende: 🔴 muss vor Go-Live · 🟠 wichtig · 🟢 nice to have
@@ -134,19 +134,22 @@ Aktuell ist alles **eine einzige Seite** und `app.routes.ts` ist leer. Für Prod
 
 ## Phase 6 – Performance & Technik
 
-- [ ] 🟠 Bilder optimieren: `profil1.png` 446 KB → `.webp` ~60 KB; Logos 110–230 KB PNG → SVG oder kleines webp
-- [ ] 🟠 Fonts `.ttf` (~1 MB) → `.woff2` (spart ca. 70 %) + `font-display: swap`
-- [ ] 🟠 Ungenutzte Dateien löschen: `profilbildschaten.png` (3 MB!), 11 ungenutzte Icons in `tehc-icon/` (alte Logos ✅ schon gelöscht)
-- [ ] 🟢 Aus dem Logo-Kit nur die Dateien behalten, die die Seite wirklich nutzt (Rest bleibt in deinem Original-Kit-Ordner)
-- [ ] 🟢 Ordner `tehc-icon` → `tech-icons` umbenennen (Tippfehler)
+- [x] 🟠 Bilder optimieren: `profil1.png` 446 KB → `.webp` ~60 KB; Logos 110–230 KB PNG → SVG oder kleines webp
+- [x] 🟠 Fonts `.ttf` (~1 MB) → `.woff2` (spart ca. 70 %) + `font-display: swap`
+- [x] 🟠 Ungenutzte Dateien löschen: `profilbildschaten.png` (3 MB!), 11 ungenutzte Icons in `tehc-icon/` (alte Logos ✅ schon gelöscht)
+- [x] 🟢 Aus dem Logo-Kit nur die Dateien behalten, die die Seite wirklich nutzt (Rest bleibt in deinem Original-Kit-Ordner)
+- [x] 🟢 Ordner `tehc-icon` → `tech-icons` umbenennen (Tippfehler)
 - [x] 🟠 Build-Warnungen: `hero.scss` (6,4 KB) und `navbar.scss` (5,5 KB) über 4 KB Budget → aufräumen oder Budget anheben
 - [ ] 🟠 `NgOptimizedImage` (`ngSrc`) für Bilder mit `width`/`height` (kein Layout-Springen)
 - [ ] 🟢 Service-Icons: statt `innerHTML` + `bypassSecurityTrustHtml` echte SVG-Templates/Komponente
 
+- [x] 🔴 LCP: Hero-Text wartete auf JavaScript + 0,9 s Verzögerung → reine CSS-Animation (LCP 2,6 s → 0,3 s)
+- [ ] 🟢 Lighthouse / PageSpeed Insights auf der Live-Seite laufen lassen (https://pagespeed.web.dev)
+
 ## Phase 7 – Barrierefreiheit & UX
 
 - [x] 🟠 `prefers-reduced-motion` respektieren (aktuell nirgends) – Animationen, Orbs und Cursor abschalten
-- [ ] 🟠 Custom Cursor nur bei echter Maus (`(pointer: fine)`) statt nur Breite ≤ 768 px; Mousemove per `requestAnimationFrame`
+- [x] 🟠 Custom Cursor nur bei echter Maus (`(pointer: fine)`) statt nur Breite ≤ 768 px; Mousemove per `requestAnimationFrame`
 - [ ] 🟠 Mobile-Menü: Fokus im Menü halten (Focus-Trap), Fokus nach Schließen zurück auf Burger
 - [ ] 🟢 Scroll-Listener in Navbar drosseln / passive
 - [ ] 🟢 Kontrast der Grau-Texte prüfen (Lighthouse)

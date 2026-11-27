@@ -53,6 +53,16 @@ index.csr.html                 → Fallback für unbekannte Adressen (404)
 | Farben | `src/styles/_variables.scss` |
 | Kontaktformular (Empfänger, Themen) | `public/contact.php` |
 
+## Bilder & Schriften
+
+- **Bilder** als WebP, z. B. mit ffmpeg: `ffmpeg -i bild.png -vf scale=760:-1 -c:v libwebp -quality 82 bild-760.webp`
+  Immer `width`/`height` im `<img>` angeben (kein Springen beim Laden) und `loading="lazy"` unterhalb des Hero.
+- **Schriften**: Inter + Space Grotesk als variable WOFF2, nur Latein (inkl. ä ö ü ß š č ć đ ž).
+  Neu erzeugen aus den Original-TTFs mit fontTools:
+  `pyftsubset Original.ttf --unicodes="U+0000-00FF,U+0100-017F,U+2000-206F,U+20AC,U+2190-21FF" --layout-features='*' --flavor=woff2 --output-file=Name.woff2`
+- **Logo-Kit** (`src/assets/logo/kit/`) bleibt im Projekt, wird aber nicht hochgeladen – nur das verwendete SVG
+  (Einstellung `assets` in `angular.json`).
+
 ## Technik
 
 - **Sprachen**: Sprache steckt in der URL (`/`, `/en`, `/sr`), Wahl wird im Browser gespeichert,

@@ -2,21 +2,27 @@
 // DIMIT – Reset & Base Styles
 // ===================================================
 
-// ── Local Variable Fonts ──────────────────────────────────────
+// ── Local Variable Fonts (WOFF2, nur Latein inkl. ä ö ü ß š č ć đ ž) ──
+// Erzeugt mit fontTools aus den Original-TTFs – siehe README „Schriften".
+$font-range: U+0000-00FF, U+0100-017F, U+0218-021B, U+02C6, U+02DA, U+02DC,
+             U+2000-206F, U+20AC, U+2122, U+2190-21FF, U+2212, U+2605, U+2665, U+2713;
+
 @font-face {
   font-family: 'Space Grotesk';
-  src: url('../assets/fonts/SpaceGrotesk-VariableFont_wght.ttf') format('truetype');
+  src: url('../assets/fonts/SpaceGrotesk-Variable.woff2') format('woff2');
   font-weight: 300 700;
   font-style: normal;
   font-display: swap;
+  unicode-range: $font-range;
 }
 
 @font-face {
   font-family: 'Inter';
-  src: url('../assets/fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+  src: url('../assets/fonts/Inter-Variable.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
+  unicode-range: $font-range;
 }
 
 *, *::before, *::after {
@@ -39,10 +45,9 @@ body {
   font-family: var(--font-body);
   line-height: 1.6;
   overflow-x: hidden;
-  // cursor hidden on desktop for custom cursor
-  cursor: none;
+  // Eigener Cursor nur bei echter Maus auf großem Bildschirm (sonst normaler Cursor)
+  @media (pointer: fine) and (min-width: 769px) { cursor: none; }
 
-  @media (max-width: 768px) { cursor: auto; }
 }
 
 // Custom scrollbar
