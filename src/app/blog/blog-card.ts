@@ -52,7 +52,7 @@ export const formatDate = (iso: string): string => {
     .bc-cat {
       padding: 3px 10px; border-radius: var(--r-full);
       background: var(--accent-10); color: var(--accent);
-      font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.68rem;
+      font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.74rem;
     }
     .bc-title { font-size: 1.15rem; line-height: 1.35; margin-bottom: 10px; }
     /* ganze Karte klickbar, ohne verschachtelte Links */

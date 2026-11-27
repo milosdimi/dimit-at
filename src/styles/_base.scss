@@ -32,6 +32,8 @@ $font-range: U+0000-00FF, U+0100-017F, U+0218-021B, U+02C6, U+02DA, U+02DC,
 }
 
 html {
+  // Sicherheitsnetz: nichts darf seitliches Scrollen auslösen (clip statt hidden → sticky/fixed bleibt intakt)
+  overflow-x: clip;
   scroll-behavior: smooth;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
